@@ -1,0 +1,112 @@
+---
+import { extractPlainText, InvalidCursorError, search } from "emdash";
+import WritingSearchForm from "../../components/WritingSearchForm.astro";
+import LoveAndDevi from "../../layouts/LoveAndDevi.astro";
+import "../../styles/writing.css";
+import { excerpt } from "../../utils/text";
+import { getPublishedWriting, type PublishedWriting } from "../../utils/writing-queries";
+import { publications, writingDate, writingEntryPath } from "../../utils/writing";
+
+const series = ["poems", "blog-entries"] as const;
+const query = (Astro.url.searchParams.get("q") ?? "").trim().slice(0, 120);
+const terms = query.match(/[\p{L}\p{N}\p{M}]+/gu)?.join(" ").toLowerCase() ?? "";
+const cursor = terms ? Astro.url.searchParams.get("cursor") || undefined : undefined;
+const searchPath = (pageCursor?: string) => {
+	const params = new URLSearchParams({ q: query });
+	if (pageCursor) params.set("cursor", pageCursor);
+	return `/writing/search?${params}`;
+};
+
+Astro.response.headers.set("Cache-Control", "no-store");
+if (Astro.cache?.enabled) Astro.cache.set(false);
+
+let results: { series: typeof series[number]; entry: PublishedWriting[number] }[] = [];
+let nextCursor: string | undefined;
+let unavailable = false;
+if (terms) {
+	try {
+		const options = { collections: series.map(key => publications[key].collection), status: "published", limit: 16, cursor };
+		let matches = await search(`"${terms}"`, options);
+		if (!matches.items.length) matches = await search(terms, options);
+		const entries = await Promise.all(series.map(async key => {
+			const ids = matches.items.filter(item => item.collection === publications[key].collection).map(item => item.id);
+			if (!ids.length) return [];
+			const archive = await getPublishedWriting(key, { where: { id: ids } });
+			if (archive.error) throw archive.error;
+			return archive.entries.map(entry => ({ series: key, entry }));
+		}));
+		const byId = new Map(entries.flat().map(result => [result.entry.data.id, result]));
+		results = matches.items.flatMap(({ id }) => byId.get(id) ?? []);
+		nextCursor = matches.nextCursor;
+	} catch (error) {
+		if (error instanceof InvalidCursorError) return Astro.redirect(searchPath());
+		Astro.response.status = 503;
+		unavailable = true;
+	}
+}
+
+const word = "[\\p{L}\\p{N}\\p{M}]";
+const phrase = terms ? new RegExp(`(?<!${word})${terms.split(" ").join("[^\\p{L}\\p{N}\\p{M}]+")}(?!${word})`, "iu") : null;
+
+function matchedExcerpt(entry: PublishedWriting[number]) {
+	const text = extractPlainText(entry.data.content).replace(/\s+/g, " ").trim();
+	const position = phrase?.exec(text)?.index ?? 0;
+	const start = position > 50 ? text.lastIndexOf(" ", position - 42) + 1 : 0;
+	const preview = (start ? "… " : "") + excerpt(text.slice(start), 180);
+	const match = phrase?.exec(preview);
+	return match
+		? { before: preview.slice(0, match.index), match: match[0], after: preview.slice(match.index + match[0].length) }
+		: { before: preview };
+}
+---
+
+<LoveAndDevi title="Search writing" robots="noindex">
+	<div class="writing-page writing-search-page">
+		<div class="writing-layout">
+			<section class="writing-index" aria-labelledby="writing-search-title">
+				<h1 id="writing-search-title">Search writing</h1>
+				<WritingSearchForm {query} />
+				{unavailable ? <p>Search is temporarily unavailable. Please try again in a moment.</p> : query && (
+					results.length ? (
+						<>
+							<p class="writing-search-summary">
+								{nextCursor || cursor ? "Results" : `${results.length} ${results.length === 1 ? "result" : "results"}`} for “{query}”
+							</p>
+							<ol class="writing-entries writing-search-results">
+								{results.map(({ series: key, entry }) => {
+										const snippet = matchedExcerpt(entry);
+										const { title, publishedAt } = entry.data;
+										return (
+											<li>
+												<div class="writing-search-result-meta">
+													<span>{key === "poems" ? "Poem" : "Blog entry"}</span>
+													{publishedAt && <time datetime={publishedAt.toISOString()}>{writingDate.format(publishedAt)}</time>}
+												</div>
+												<h2><a href={writingEntryPath(key, entry.id)}>{title}</a></h2>
+												{(snippet.before || snippet.match) && (
+													<p>{snippet.before}{snippet.match && <mark>{snippet.match}</mark>}{snippet.after}</p>
+												)}
+											</li>
+										);
+								})}
+							</ol>
+						</>
+					) : <p>No results for “{query}”. Try a shorter phrase or a single word.</p>
+				)}
+				{!unavailable && (cursor || nextCursor) && (
+					<nav class="writing-search-pagination" aria-label="Search result pages">
+						{cursor && <a href={searchPath()}>First results</a>}
+						{nextCursor && <a href={searchPath(nextCursor)}>More results</a>}
+					</nav>
+				)}
+			</section>
+			<nav class="writing-sidebar writing-search-archives" aria-labelledby="writing-archives-title">
+				<h2 id="writing-archives-title">Browse the archives</h2>
+				<ul>
+					<li><a href="/poems">Poems</a></li>
+					<li><a href="/blog-entries">Blog entries</a></li>
+				</ul>
+			</nav>
+		</div>
+	</div>
+</LoveAndDevi>

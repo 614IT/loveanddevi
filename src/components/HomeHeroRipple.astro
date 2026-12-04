@@ -1,0 +1,158 @@
+<script>
+	async function makeEdgeTexture(image: HTMLImageElement) {
+		const scale = Math.min(1, 768 / Math.max(image.naturalWidth, image.naturalHeight));
+		const width = Math.round(image.naturalWidth * scale);
+		const height = Math.round(image.naturalHeight * scale);
+		const canvas = document.createElement("canvas");
+		canvas.width = width;
+		canvas.height = height;
+		const context = canvas.getContext("2d");
+		if (!context) return null;
+
+		context.drawImage(image, 0, 0, width, height);
+		const pixels = context.getImageData(0, 0, width, height).data;
+		const luminance = new Float32Array(width * height);
+		for (let i = 0; i < luminance.length; i++) {
+			const offset = i * 4;
+			luminance[i] = .21 * pixels[offset] + .72 * pixels[offset + 1] + .07 * pixels[offset + 2];
+		}
+
+		const edges = context.createImageData(width, height);
+		for (let y = 1; y < height - 1; y++) {
+			for (let x = 1; x < width - 1; x++) {
+				const i = y * width + x;
+				const above = i - width;
+				const below = i + width;
+				const across = Math.abs(
+					luminance[above + 1] - luminance[above - 1]
+					+ 2 * (luminance[i + 1] - luminance[i - 1])
+					+ luminance[below + 1] - luminance[below - 1],
+				) / 4;
+				const down = Math.abs(
+					luminance[below - 1] - luminance[above - 1]
+					+ 2 * (luminance[below] - luminance[above])
+					+ luminance[below + 1] - luminance[above + 1],
+				) / 4;
+				const contrast = across + down;
+				if (contrast < 18) continue;
+
+				// The contour direction grades from ice blue into violet.
+				const violet = across / contrast;
+				const strength = Math.min(1, (contrast - 18) / 145);
+				const intensity = strength * strength * (3 - 2 * strength);
+				const offset = i * 4;
+				edges.data[offset] = 96 + 100 * violet;
+				edges.data[offset + 1] = 198 - 72 * violet;
+				edges.data[offset + 2] = 255;
+				edges.data[offset + 3] = 220 * intensity;
+			}
+		}
+		context.putImageData(edges, 0, 0);
+
+		// Soften the contours and add their halo once, before the animation.
+		const texture = document.createElement("canvas");
+		texture.width = width;
+		texture.height = height;
+		const glow = texture.getContext("2d");
+		if (!glow) return null;
+		glow.filter = "blur(2.8px)";
+		glow.globalAlpha = .65;
+		glow.drawImage(canvas, 0, 0);
+		glow.filter = "blur(.7px)";
+		glow.globalAlpha = .82;
+		glow.drawImage(canvas, 0, 0);
+		return new Promise<Blob | null>(resolve => texture.toBlob(resolve));
+	}
+
+	async function playHomeRipple(hero: HTMLElement, motion: MediaQueryList) {
+		const source = getComputedStyle(hero).backgroundImage.match(/url\("([^"]+)"\)/)?.[1];
+		if (!source) return;
+
+		const photo = new Image();
+		const url = new URL(source, location.href);
+		if (url.origin !== location.origin) photo.crossOrigin = "anonymous";
+		photo.src = url.href;
+		await photo.decode();
+		const texture = await makeEdgeTexture(photo);
+		if (!texture || !motion.matches || document.hidden || hero.getBoundingClientRect().bottom <= 0) return;
+
+		const layer = document.createElement("div");
+		layer.className = "ld-home-ripple";
+		layer.setAttribute("aria-hidden", "true");
+		const textureUrl = URL.createObjectURL(texture);
+		layer.style.backgroundImage = `url("${textureUrl}")`;
+		const remove = () => {
+			layer.remove();
+			URL.revokeObjectURL(textureUrl);
+		};
+		layer.addEventListener("animationend", remove, { once: true });
+		layer.addEventListener("animationcancel", remove, { once: true });
+		hero.insertBefore(layer, hero.firstChild);
+	}
+
+	const hero = document.querySelector<HTMLElement>('[data-ld-section="home-hero"]');
+	const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+	if (hero && motion.matches && typeof CSS.registerProperty === "function") {
+		// The original background is already visible if the effect cannot be drawn.
+		void playHomeRipple(hero, motion).catch(() => {});
+	}
+</script>
+
+<style is:global>
+	@property --ld-ripple-front {
+		syntax: "<percentage>";
+		inherits: false;
+		initial-value: -10%;
+	}
+
+	.emvb-root [data-ld-section="home-hero"] {
+		position: relative;
+		isolation: isolate;
+	}
+
+	.ld-home-ripple {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		background-position: inherit;
+		background-size: inherit;
+		background-repeat: inherit;
+		mix-blend-mode: screen;
+		mask-image: radial-gradient(
+			ellipse farthest-corner at 46% 48%,
+			transparent calc(var(--ld-ripple-front) - 32%),
+			#0002 calc(var(--ld-ripple-front) - 25%),
+			#0007 calc(var(--ld-ripple-front) - 15%),
+			#000d calc(var(--ld-ripple-front) - 6%),
+			#000 var(--ld-ripple-front),
+			#000b calc(var(--ld-ripple-front) + 7%),
+			#0004 calc(var(--ld-ripple-front) + 14%),
+			transparent calc(var(--ld-ripple-front) + 22%)
+		);
+		mask-repeat: no-repeat;
+		animation: ld-home-ripple 3.6s ease-in-out both;
+	}
+
+	@keyframes ld-home-ripple {
+		0% {
+			--ld-ripple-front: -10%;
+			opacity: 0;
+		}
+
+		26% { opacity: .83; }
+		65% { opacity: .75; }
+
+		100% {
+			--ld-ripple-front: 132%;
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ld-home-ripple {
+			animation: none;
+			display: none;
+		}
+	}
+</style>

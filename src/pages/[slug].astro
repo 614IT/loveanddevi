@@ -2,26 +2,33 @@
 import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
 import Base from "../layouts/Base.astro";
 import PageView from "../components/PageView.astro";
-import { EmVBPage, resolveEmVBPage } from "@perkyzz/emvb/astro";
-import { EmVBFormsRuntime } from "@perkyzz/emvb/astro/forms";
-import { EmVBMenuRuntime } from "@perkyzz/emvb/astro/menu";
-import { EmVBTabsRuntime } from "@perkyzz/emvb/astro/tabs";
+import VisualPage from "../components/VisualPage.astro";
 import { heroSeoDefaults } from "../utils/page";
+import { startInlineEditing } from "../utils/inline-editing";
+import { resolveVisualPage } from "../utils/visual-page";
 
-// Try EmVB first. If this URL has an EmVB page, render it below.
-const emvb = await resolveEmVBPage(Astro);
-
-// Fall back to EmDash page collection
-const slug = decodeSlug(Astro.params.slug);
-const emdashEntry = slug ? await getEmDashEntry("pages", slug) : null;
-
-// If neither match, 404
+const aliases = new Map([
+	["constructed-thoughts-1", "constructed-thoughts"],
+	["earth-medicines-1", "earth-medicines"],
+	["once-upon-a-time-1", "once-upon-a-time"],
+	["positivity-1", "positivity"],
+]);
+const requested = decodeSlug(Astro.params.slug?.replace(/\.html$/, ""));
+const slug = requested ? aliases.get(requested) ?? requested : undefined;
+const emvb = slug ? await resolveVisualPage(Astro, { slug }) : null;
+const emdashEntry = !emvb && slug ? await getEmDashEntry("pages", slug) : null;
 if (!emvb && !emdashEntry?.entry) {
 	return Astro.rewrite("/404");
 }
 
+if (slug && (slug !== requested || Astro.url.pathname.endsWith(".html"))) {
+	return Astro.redirect(`/${encodeURIComponent(slug)}${Astro.url.search}`, 301);
+}
+
 const page = emdashEntry?.entry;
-if (page && Astro.cache?.enabled) Astro.cache.set(emdashEntry.cacheHint);
+const editRedirect = page && startInlineEditing(Astro, "main");
+if (editRedirect) return editRedirect;
+if (page && emdashEntry && Astro.cache?.enabled) Astro.cache.set(emdashEntry.cacheHint);
 
 const seo = page
 	? getSeoMeta(page, {
@@ -33,11 +40,7 @@ const seo = page
 ---
 
 {emvb ? (
-	<EmVBPage page={emvb}>
-		{emvb.needsFormsRuntime && <EmVBFormsRuntime />}
-		{emvb.needsTabsRuntime && <EmVBTabsRuntime />}
-		{emvb.needsMenuRuntime && <EmVBMenuRuntime />}
-	</EmVBPage>
+	<VisualPage page={emvb} />
 ) : page && seo && (
 	<Base
 		title={seo.title}

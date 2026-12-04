@@ -1,0 +1,63 @@
+.ld-admin-site-status {
+	--site-status-color: var(--text-color-kumo-success);
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 0.375rem;
+	min-block-size: 1.5rem;
+	border: 1px solid color-mix(in srgb, var(--site-status-color) 30%, transparent);
+	border-radius: 999px;
+	padding: 0.25rem 0.625rem;
+	background: color-mix(in srgb, var(--site-status-color) 9%, transparent);
+	color: var(--site-status-color);
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.1;
+	text-align: center;
+	text-decoration: none;
+}
+
+.ld-admin-site-status[data-mode="maintenance"],
+.ld-admin-site-status[data-mode="construction"] {
+	--site-status-color: var(--text-color-kumo-warning);
+}
+
+.ld-admin-site-status::before {
+	content: "";
+	flex: none;
+	inline-size: 0.375rem;
+	block-size: 0.375rem;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.ld-admin-site-status[hidden] {
+	display: none;
+}
+
+.ld-admin-site-status[href]:hover {
+	background: color-mix(in srgb, var(--site-status-color) 17%, transparent);
+}
+
+.ld-admin-site-status:focus-visible {
+	outline: 2px solid var(--color-kumo-focus);
+	outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+	.ld-admin-site-status {
+		max-inline-size: 6.5rem;
+		padding-inline: 0.45rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.ld-admin-site-status {
+		max-inline-size: 5.5rem;
+		padding-inline: 0.35rem;
+	}
+
+	.ld-admin-site-status::before {
+		display: none;
+	}
+}

@@ -1,0 +1,140 @@
+{
+  "title": "Contact",
+  "canvas_mode": "site-layout",
+  "layout": {
+    "schemaVersion": 18,
+    "root": {
+      "id": "ld-contact-root",
+      "type": "container",
+      "props": {},
+      "style": {
+        "flexDirection": "column"
+      },
+      "children": [
+        {
+          "id": "ld-contact-section",
+          "type": "container",
+          "props": {
+            "tag": "section"
+          },
+          "style": {
+            "flexDirection": "column",
+            "backgroundColor": "#f7f3ea",
+            "color": "#26362c"
+          },
+          "children": [
+            {
+              "id": "ld-contact-content",
+              "type": "container",
+              "props": {},
+              "style": {
+                "flexDirection": "column",
+                "gap": {
+                  "value": 18,
+                  "unit": "px"
+                }
+              },
+              "children": [
+                {
+                  "id": "ld-contact-title",
+                  "type": "heading",
+                  "props": {
+                    "text": "Contact",
+                    "level": 1
+                  },
+                  "attributes": []
+                },
+                {
+                  "id": "ld-contact-intro",
+                  "type": "text",
+                  "props": {
+                    "text": "Get in touch with Love and Devi for retreat inquiries and general questions."
+                  }
+                },
+                {
+                  "id": "ld-contact-actions",
+                  "type": "container",
+                  "props": {},
+                  "style": {
+                    "flexDirection": "row",
+                    "flexWrap": "wrap",
+                    "gap": {
+                      "value": 12,
+                      "unit": "px"
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "ld-contact-whatsapp",
+                      "type": "link",
+                      "props": {
+                        "text": "Message on WhatsApp",
+                        "href": "https://wa.me/14077820457"
+                      },
+                      "attributes": [
+                        {
+                          "name": "data-ld-action",
+                          "value": "primary"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "ld-contact-email",
+                      "type": "link",
+                      "props": {
+                        "text": "Email Love and Devi",
+                        "href": "mailto:loveanddevi@gmail.com"
+                      },
+                      "attributes": [
+                        {
+                          "name": "data-ld-action",
+                          "value": "secondary"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "ld-contact-phone",
+                      "type": "link",
+                      "props": {
+                        "text": "Call +51 900 600 982",
+                        "href": "tel:+51900600982"
+                      },
+                      "attributes": [
+                        {
+                          "name": "data-ld-action",
+                          "value": "secondary"
+                        }
+                      ]
+                    }
+                  ],
+                  "attributes": []
+                },
+                {
+                  "id": "ld-contact-retreats",
+                  "type": "link",
+                  "props": {
+                    "text": "Retreat prices and bookings",
+                    "href": "/prices-and-bookings"
+                  }
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "data-ld-width",
+                  "value": "archive"
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "data-ld-section",
+              "value": "archive-details"
+            }
+          ]
+        }
+      ],
+      "attributes": []
+    }
+  }
+}

@@ -3,7 +3,21 @@
 
 /// <reference types="emdash/locals" />
 
-import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
+import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock, ReferencePage } from "emdash";
+
+export interface BlogEntry {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  content?: PortableTextBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
 
 export interface EmvbPage {
   id: string;
@@ -202,10 +216,90 @@ export interface Page {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface Poem {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  content?: PortableTextBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface ShopProductPhotosShopPhotoV1Block {
+  _type: "shop_photo";
+  _version: 1;
+  _key: string;
+  "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+}
+
+export type ShopProductPhotosShopPhotoBlock = ShopProductPhotosShopPhotoV1Block;
+
+export type ShopProductPhotosBlock = ShopProductPhotosShopPhotoBlock;
+
+export interface ShopProduct {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  photos?: ShopProductPhotosBlock[];
+  content?: PortableTextBlock[];
+  maker?: string;
+  price: string;
+  currency: "PEN" | "USD" | "EUR";
+  stock: number;
+  local_example?: boolean;
+  price_unit?: string;
+  checkout_url?: string;
+  dimensions?: string;
+  materials?: string;
+  exact_piece?: boolean;
+  checkout_enabled?: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface ShopSetting {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  shipping_origin?: string;
+  shipping_destinations?: string;
+  dispatch_time?: string;
+  shipping_cost?: string;
+  returns_policy?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface ShopSettingReferences {
+  featured_products: ReferencePage<ShopProduct>;
+}
+
 declare module "emdash" {
   interface EmDashCollections {
+    blog_entries: BlogEntry;
     emvb_pages: EmvbPage;
     emvb_theme_parts: EmvbThemePart;
     pages: Page;
+    poems: Poem;
+    shop_products: ShopProduct;
+    shop_settings: ShopSetting;
+  }
+  interface EmDashCollectionReferences {
+    shop_settings: ShopSettingReferences;
   }
 }

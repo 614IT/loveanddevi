@@ -1,0 +1,80 @@
+---
+interface Props {
+	query?: string;
+}
+
+const { query = "" } = Astro.props;
+---
+
+<form class="writing-search-form" role="search" action="/writing/search" method="get">
+	<label for="writing-query">Search poems and blog entries</label>
+	<div class="writing-search-controls">
+		<input
+			id="writing-query"
+			name="q"
+			type="search"
+			value={query}
+			placeholder="Title or a line you remember"
+			maxlength="120"
+			required
+		/>
+		<button type="submit">Search</button>
+	</div>
+</form>
+
+<style>
+	.writing-search-form {
+		max-inline-size: 36rem;
+		margin-block: 1.25rem 1.65rem;
+		font: 400 1rem/1.4 system-ui, sans-serif;
+	}
+
+	label {
+		display: block;
+		margin-block-end: .45rem;
+		color: #345245;
+		font-size: .875rem;
+		font-weight: 600;
+	}
+
+	.writing-search-controls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .5rem;
+	}
+
+	input, button {
+		box-sizing: border-box;
+		min-block-size: 2.75rem;
+		border: 1px solid;
+		border-radius: .375rem;
+		font: inherit;
+	}
+
+	input {
+		flex: 1 1 11.5rem;
+		min-inline-size: 0;
+		padding: .55rem .75rem;
+		border-color: #879c90;
+		background: #fff;
+		color: #343731;
+	}
+
+	input::placeholder { color: #606b62; }
+
+	button {
+		padding-inline: 1.05rem;
+		border-color: var(--writing-accent);
+		background: var(--writing-accent);
+		color: #fff;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	button:hover { background: #104737; }
+
+	input:focus-visible, button:focus-visible {
+		outline: 2px solid var(--writing-accent);
+		outline-offset: 2px;
+	}
+</style>

@@ -1,0 +1,91 @@
+---
+import { decodeSlug, extractPlainText, getCollectionInfo, getComments, getEmDashEntry, getSeoMeta, type PortableTextBlock } from "emdash";
+import { PortableText } from "emdash/ui";
+import VisualPageEditLink from "../../components/VisualPageEditLink.astro";
+import WritingLayout from "../../components/WritingLayout.astro";
+import { getPublishedWriting } from "../../utils/writing-queries";
+import WritingDiscussion from "../../components/WritingDiscussion.astro";
+import LoveAndDevi from "../../layouts/LoveAndDevi.astro";
+import { startInlineEditing } from "../../utils/inline-editing";
+import { excerpt } from "../../utils/text";
+import { isWritingSeries, publications, writingDate, writingEntryPath } from "../../utils/writing";
+
+const series = Astro.params.series;
+const rawSlug = Astro.params.slug;
+if (!isWritingSeries(series) || !rawSlug) return Astro.rewrite("/404");
+
+const slug = decodeSlug(rawSlug.replace(/\.html$/, ""));
+if (!slug) return Astro.rewrite("/404");
+
+const { collection, banner } = publications[series];
+const { entry, cacheHint, isPreview } = await getEmDashEntry<typeof collection, {
+	id: string;
+	title: string;
+	content?: PortableTextBlock[];
+	publishedAt: Date | null;
+	status: string;
+}>(collection, slug);
+if (!entry) return Astro.rewrite("/404");
+
+const canonicalPath = writingEntryPath(series, entry.id);
+if (Astro.url.pathname.endsWith(".html")) return Astro.redirect(canonicalPath + Astro.url.search, 301);
+const editRedirect = startInlineEditing(Astro, "edit-content");
+if (editRedirect) return editRedirect;
+
+if (Astro.locals.user || isPreview) {
+	Astro.response.headers.set("Cache-Control", "private, no-store");
+	if (Astro.cache?.enabled) Astro.cache.set(false);
+} else if (Astro.cache?.enabled) {
+	Astro.cache.set(cacheHint);
+}
+
+const { data } = entry;
+const editing = Boolean(entry.edit["data-emdash-ref"]);
+const origin = Astro.site?.origin ?? Astro.url.origin;
+const seo = getSeoMeta(entry, {
+	siteUrl: origin,
+	path: canonicalPath,
+	defaultDescription: excerpt(extractPlainText(data.content), 160),
+	defaultOgImage: new URL(banner.file, origin).href,
+});
+const publishedDate = data.publishedAt ? new Date(data.publishedAt) : null;
+const [{ items: comments, total }, settings, writing] = await Promise.all([
+	getComments({ collection, contentId: data.id, threaded: true }),
+	getCollectionInfo(collection),
+	getPublishedWriting(series),
+]);
+if (!Astro.locals.user && !isPreview && Astro.cache?.enabled) Astro.cache.set(writing.cacheHint);
+const canSubmit = !isPreview && data.status === "published" && settings?.commentsEnabled === true;
+---
+
+<LoveAndDevi
+	title={seo.title ?? data.title}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	overlayHeader
+	content={{ collection, id: data.id, slug: entry.id }}
+>
+	<WritingLayout {series} entries={writing.entries}>
+		<div>
+			<article id="edit-content" class="writing-post" {...entry.edit}>
+				{editing && <p class="writing-edit-note">Click the title or writing to edit. Changes save as a draft.</p>}
+				<header>
+					<h1 {...entry.edit.title}>{data.title}</h1>
+					<div class="writing-post-meta">
+						{publishedDate && <time datetime={publishedDate.toISOString()}>{writingDate.format(publishedDate)}</time>}
+						{(total > 0 || canSubmit) && (
+							<a href={total > 0 ? "#comments" : "#leave-a-comment"}>
+								{total > 0 ? `${total} ${total === 1 ? "Comment" : "Comments"}` : "Leave a comment"}
+							</a>
+						)}
+					</div>
+				</header>
+				<div class="writing-body" {...entry.edit.content}><PortableText value={data.content} /></div>
+			</article>
+			<WritingDiscussion {collection} contentId={data.id} {canSubmit} {comments} {total} />
+		</div>
+	</WritingLayout>
+	<VisualPageEditLink slot="page-tools" {collection} id={data.id} mode="inline" />
+</LoveAndDevi>

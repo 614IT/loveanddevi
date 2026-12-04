@@ -1,0 +1,342 @@
+[
+  {
+    "version": 1,
+    "name": "Retreat announcement",
+    "layout": {
+      "schemaVersion": 18,
+      "root": {
+        "id": "savedsection",
+        "type": "container",
+        "props": {},
+        "children": [
+          {
+            "id": "starter-retreat",
+            "type": "container",
+            "props": {
+              "tag": "section"
+            },
+            "style": {
+              "flexDirection": "column",
+              "backgroundColor": "#f7f3ea",
+              "color": "#26362c"
+            },
+            "children": [
+              {
+                "id": "starter-retreat-content",
+                "type": "container",
+                "props": {},
+                "style": {
+                  "flexDirection": "column",
+                  "gap": {
+                    "value": 18,
+                    "unit": "px"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "starter-retreat-title",
+                    "type": "heading",
+                    "props": {
+                      "text": "Retreat title",
+                      "level": 1
+                    },
+                    "attributes": []
+                  },
+                  {
+                    "id": "starter-retreat-summary",
+                    "type": "text",
+                    "props": {
+                      "text": "Introduce the retreat in an opening paragraph."
+                    }
+                  },
+                  {
+                    "id": "starter-retreat-dates",
+                    "type": "heading",
+                    "props": {
+                      "text": "Dates and location",
+                      "level": 2
+                    },
+                    "attributes": []
+                  },
+                  {
+                    "id": "starter-retreat-place",
+                    "type": "text",
+                    "props": {
+                      "text": "Add the dates, meeting point and location."
+                    }
+                  },
+                  {
+                    "id": "starter-retreat-rates",
+                    "type": "heading",
+                    "props": {
+                      "text": "Rates and inclusions",
+                      "level": 2
+                    },
+                    "attributes": []
+                  },
+                  {
+                    "id": "starter-retreat-cost",
+                    "type": "text",
+                    "props": {
+                      "text": "Add the price and what guests can expect."
+                    }
+                  },
+                  {
+                    "id": "starter-retreat-link",
+                    "type": "link",
+                    "props": {
+                      "text": "Inquire about a retreat",
+                      "href": "/prices-and-bookings"
+                    },
+                    "attributes": [
+                      {
+                        "name": "data-ld-action",
+                        "value": "primary"
+                      }
+                    ]
+                  }
+                ],
+                "attributes": [
+                  {
+                    "name": "data-ld-width",
+                    "value": "archive"
+                  }
+                ]
+              }
+            ],
+            "attributes": [
+              {
+                "name": "data-ld-section",
+                "value": "archive-details"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "designSchemaVersion": 17,
+    "classes": [],
+    "createdAt": "2026-11-24T05:28:38.150Z",
+    "updatedAt": "2026-11-24T05:28:38.150Z"
+  },
+  {
+    "version": 1,
+    "name": "Testimonial",
+    "layout": {
+      "schemaVersion": 18,
+      "root": {
+        "id": "savedsection",
+        "type": "container",
+        "props": {},
+        "children": [
+          {
+            "id": "starter-testim",
+            "type": "container",
+            "props": {
+              "tag": "section"
+            },
+            "style": {
+              "flexDirection": "column",
+              "backgroundColor": "#f7f3ea",
+              "color": "#26362c"
+            },
+            "children": [
+              {
+                "id": "starter-testim-content",
+                "type": "container",
+                "props": {},
+                "style": {
+                  "flexDirection": "column",
+                  "gap": {
+                    "value": 18,
+                    "unit": "px"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "starter-testim-title",
+                    "type": "heading",
+                    "props": {
+                      "text": "Guest testimonial",
+                      "level": 1
+                    },
+                    "attributes": []
+                  },
+                  {
+                    "id": "starter-testim-quote",
+                    "type": "testimonial",
+                    "props": {
+                      "quote": "Add the guest’s approved testimonial.",
+                      "name": "Guest name",
+                      "role": "Retreat attended"
+                    }
+                  }
+                ],
+                "attributes": [
+                  {
+                    "name": "data-ld-width",
+                    "value": "archive"
+                  }
+                ]
+              }
+            ],
+            "attributes": [
+              {
+                "name": "data-ld-section",
+                "value": "archive-details"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "designSchemaVersion": 17,
+    "classes": [],
+    "createdAt": "2026-11-24T05:28:38.150Z",
+    "updatedAt": "2026-11-24T05:28:38.150Z"
+  },
+  {
+    "version": 1,
+    "name": "Photo gallery",
+    "layout": {
+      "schemaVersion": 18,
+      "root": {
+        "id": "savedsection",
+        "type": "container",
+        "props": {},
+        "children": [
+          {
+            "id": "starter-gallery",
+            "type": "container",
+            "props": {
+              "tag": "section"
+            },
+            "style": {
+              "flexDirection": "column",
+              "backgroundColor": "#f7f3ea",
+              "color": "#26362c"
+            },
+            "children": [
+              {
+                "id": "starter-gallery-content",
+                "type": "container",
+                "props": {},
+                "style": {
+                  "flexDirection": "column",
+                  "gap": {
+                    "value": 18,
+                    "unit": "px"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "starter-gallery-title",
+                    "type": "heading",
+                    "props": {
+                      "text": "Gallery title",
+                      "level": 1
+                    },
+                    "attributes": []
+                  },
+                  {
+                    "id": "starter-gallery-summary",
+                    "type": "text",
+                    "props": {
+                      "text": "Describe the location or occasion."
+                    }
+                  },
+                  {
+                    "id": "starter-photo-grid",
+                    "type": "grid",
+                    "props": {
+                      "columns": 3
+                    },
+                    "style": {
+                      "flexDirection": "column",
+                      "gap": {
+                        "value": 14,
+                        "unit": "px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "starter-photo-1",
+                        "type": "image",
+                        "props": {
+                          "src": "/images/optimized/img-8573-660.webp",
+                          "alt": "Two people holding a large snake outdoors",
+                          "width": 600,
+                          "height": 800,
+                          "sources": [
+                            {
+                              "src": "/images/optimized/img-8573-420.webp",
+                              "width": 420
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "starter-photo-2",
+                        "type": "image",
+                        "props": {
+                          "src": "/images/optimized/37079317-10160576117380453-201081229108314112-o-660.webp",
+                          "alt": "Retreat guests seated in a covered boat",
+                          "width": 660,
+                          "height": 495,
+                          "sources": [
+                            {
+                              "src": "/images/optimized/37079317-10160576117380453-201081229108314112-o-420.webp",
+                              "width": 420
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "starter-photo-3",
+                        "type": "image",
+                        "props": {
+                          "src": "/images/optimized/img-7314-660.webp",
+                          "alt": "A group posing on a shaded walkway",
+                          "width": 600,
+                          "height": 800,
+                          "sources": [
+                            {
+                              "src": "/images/optimized/img-7314-420.webp",
+                              "width": 420
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "attributes": [
+                      {
+                        "name": "data-ld-layout",
+                        "value": "gallery"
+                      }
+                    ]
+                  }
+                ],
+                "attributes": [
+                  {
+                    "name": "data-ld-width",
+                    "value": "archive"
+                  }
+                ]
+              }
+            ],
+            "attributes": [
+              {
+                "name": "data-ld-section",
+                "value": "archive-details"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "designSchemaVersion": 17,
+    "classes": [],
+    "createdAt": "2026-11-24T05:28:38.150Z",
+    "updatedAt": "2026-11-24T05:28:38.150Z"
+  }
+]

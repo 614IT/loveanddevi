@@ -1,0 +1,53 @@
+---
+import { extractPlainText } from "emdash";
+import LoveAndDevi from "../layouts/LoveAndDevi.astro";
+import { excerpt } from "../utils/text";
+import { publications, writingDate, writingEntryPath, type WritingSeries } from "../utils/writing";
+import { getPublishedWriting, type PublishedWriting } from "../utils/writing-queries";
+import WritingLayout from "./WritingLayout.astro";
+import WritingSearchForm from "./WritingSearchForm.astro";
+
+interface Props {
+	series: WritingSeries;
+	entries?: PublishedWriting;
+	visible?: PublishedWriting;
+	label?: string;
+}
+
+const { series, entries: supplied, label } = Astro.props;
+const archive = supplied ? null : await getPublishedWriting(series);
+const entries = supplied ?? archive?.entries ?? [];
+const visible = Astro.props.visible ?? entries;
+if (archive?.error) {
+	Astro.response.status = 503;
+} else if (archive && Astro.cache?.enabled) {
+	Astro.cache.set(archive.cacheHint);
+}
+const { banner, feed, indexLabel } = publications[series];
+const title = label ? `${label} – ${banner.title}` : indexLabel;
+const origin = Astro.site?.origin ?? Astro.url.origin;
+---
+
+<LoveAndDevi {title} description={feed.description} image={new URL(banner.file, origin).href} overlayHeader>
+	<WritingLayout {series} {entries} compact>
+		<section class="writing-index" aria-labelledby="writing-index-title">
+			{label && <a class="writing-index-home" href={feed.landingPath}>{indexLabel}</a>}
+			<h1 id="writing-index-title">{title}</h1>
+			<WritingSearchForm />
+			{archive?.error ? <p>The archive is temporarily unavailable.</p> : visible.length ? (
+				<ol class="writing-entries">
+					{visible.map(({ id, data }) => {
+						const description = excerpt(extractPlainText(data.content), 180);
+						return (
+							<li>
+								<h2><a href={writingEntryPath(series, id)}>{data.title}</a></h2>
+								{data.publishedAt && <time datetime={data.publishedAt.toISOString()}>{writingDate.format(data.publishedAt)}</time>}
+								{description && <p>{description}</p>}
+							</li>
+						);
+					})}
+				</ol>
+			) : <p>No entries have been published yet.</p>}
+		</section>
+	</WritingLayout>
+</LoveAndDevi>

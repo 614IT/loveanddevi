@@ -1,0 +1,248 @@
+{
+  "title": "Home",
+  "canvas_mode": "site-layout",
+  "layout": {
+    "schemaVersion": 18,
+    "root": {
+      "id": "ld-home-root",
+      "type": "container",
+      "props": {},
+      "style": {
+        "flexDirection": "column"
+      },
+      "children": [
+        {
+          "id": "ld-home-hero",
+          "type": "container",
+          "props": {
+            "tag": "section"
+          },
+          "editorLabel": "Home hero",
+          "style": {
+            "flexDirection": "column",
+            "backgroundImage": "/images/optimized/home-hero-1500.webp",
+            "backgroundRepeat": "no-repeat",
+            "overlay": {
+              "color": "#000000",
+              "opacity": 0.2
+            }
+          },
+          "attributes": [
+            {
+              "name": "data-ld-section",
+              "value": "home-hero"
+            }
+          ],
+          "children": [
+            {
+              "id": "ld-home-hero-content",
+              "type": "container",
+              "props": {},
+              "editorLabel": "Welcome text and links",
+              "attributes": [
+                {
+                  "name": "data-ld-width",
+                  "value": "content"
+                }
+              ],
+              "children": [
+                {
+                  "id": "ld-home-welcome",
+                  "type": "container",
+                  "props": {},
+                  "style": {
+                    "flexDirection": "column"
+                  },
+                  "children": [
+                    {
+                      "id": "ld-home-message",
+                      "type": "heading",
+                      "props": {
+                        "level": 1,
+                        "text": "May love encapsulate and surround you, always."
+                      },
+                      "editorLabel": "Welcome message",
+                      "attributes": [
+                        {
+                          "name": "data-ld-element",
+                          "value": "home-message"
+                        }
+                      ]
+                    }
+                  ],
+                  "attributes": [
+                    {
+                      "name": "data-ld-element",
+                      "value": "home-welcome"
+                    }
+                  ]
+                },
+                {
+                  "id": "ld-home-social",
+                  "type": "container",
+                  "props": {},
+                  "editorLabel": "Retreat and social links",
+                  "style": {
+                    "flexDirection": "row",
+                    "flexWrap": "wrap"
+                  },
+                  "attributes": [
+                    {
+                      "name": "data-ld-element",
+                      "value": "home-social"
+                    }
+                  ],
+                  "children": [
+                    {
+                      "id": "ld-home-retreat-link",
+                      "type": "link",
+                      "props": {
+                        "text": "Explore retreats",
+                        "href": "/retreats"
+                      },
+                      "attributes": [
+                        {
+                          "name": "data-ld-element",
+                          "value": "home-retreat-link"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "ld-home-facebook",
+                      "type": "icon",
+                      "editorLabel": "Facebook",
+                      "props": {
+                        "iconId": "ph:facebook-logo",
+                        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m8 191.63V152h24a8 8 0 0 0 0-16h-24v-24a16 16 0 0 1 16-16h16a8 8 0 0 0 0-16h-16a32 32 0 0 0-32 32v24H96a8 8 0 0 0 0 16h24v63.63a88 88 0 1 1 16 0\"/></svg>",
+                        "title": "Facebook",
+                        "size": 22,
+                        "href": "https://web.facebook.com/loveanddevi/"
+                      }
+                    },
+                    {
+                      "id": "ld-home-instagram",
+                      "type": "icon",
+                      "editorLabel": "Instagram",
+                      "props": {
+                        "iconId": "ph:instagram-logo",
+                        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m48-136H80a56.06 56.06 0 0 0-56 56v96a56.06 56.06 0 0 0 56 56h96a56.06 56.06 0 0 0 56-56V80a56.06 56.06 0 0 0-56-56m40 152a40 40 0 0 1-40 40H80a40 40 0 0 1-40-40V80a40 40 0 0 1 40-40h96a40 40 0 0 1 40 40ZM192 76a12 12 0 1 1-12-12a12 12 0 0 1 12 12\"/></svg>",
+                        "title": "Instagram",
+                        "size": 22,
+                        "href": "https://instagram.com/loveanddevi"
+                      }
+                    },
+                    {
+                      "id": "ld-home-hero-email",
+                      "type": "icon",
+                      "editorLabel": "Email",
+                      "props": {
+                        "iconId": "ph:envelope-simple",
+                        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M224 48H32a8 8 0 0 0-8 8v136a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a8 8 0 0 0-8-8m-20.57 16L128 133.15L52.57 64ZM216 192H40V74.19l82.59 75.71a8 8 0 0 0 10.82 0L216 74.19z\"/></svg>",
+                        "title": "Email",
+                        "size": 22,
+                        "href": "mailto:loveanddevi@gmail.com"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "ld-home-location",
+                  "type": "text",
+                  "props": {
+                    "text": "(Pacaya Samiria National Reserve, Peru) Kambohuasca Lodge"
+                  },
+                  "editorLabel": "Photo location",
+                  "attributes": [
+                    {
+                      "name": "data-ld-element",
+                      "value": "home-location"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "devices": {
+            "mobile": {
+              "backgroundImage": "/images/optimized/home-hero-768.webp"
+            }
+          }
+        },
+        {
+          "id": "ld-home-details",
+          "type": "container",
+          "props": {
+            "tag": "section"
+          },
+          "editorLabel": "About Love and Devi",
+          "style": {
+            "flexDirection": "column",
+            "backgroundColor": "#608e1e"
+          },
+          "attributes": [
+            {
+              "name": "data-ld-section",
+              "value": "home-details"
+            }
+          ],
+          "children": [
+            {
+              "id": "ld-home-details-content",
+              "type": "container",
+              "props": {},
+              "style": {
+                "flexDirection": "column",
+                "gap": {
+                  "value": 18,
+                  "unit": "px"
+                }
+              },
+              "attributes": [
+                {
+                  "name": "data-ld-width",
+                  "value": "content"
+                }
+              ],
+              "children": [
+                {
+                  "id": "ld-home-introduction",
+                  "type": "text",
+                  "props": {
+                    "text": "A site sharing my personal adventures, knowledge and invitation to connect deeply with our magical Mother Earth <3"
+                  },
+                  "editorLabel": "Introduction"
+                },
+                {
+                  "id": "ld-home-portrait",
+                  "type": "image",
+                  "props": {
+                    "src": "/images/florida_orig.jpeg",
+                    "alt": "Love and Devi poster for September and October events in Florida"
+                  },
+                  "editorLabel": "Portrait"
+                },
+                {
+                  "id": "ld-home-signoff",
+                  "type": "text",
+                  "props": {
+                    "text": "Namaste. ♥ \nLove and Devi ✌"
+                  },
+                  "editorLabel": "Sign-off"
+                },
+                {
+                  "id": "ld-home-contact",
+                  "type": "link",
+                  "props": {
+                    "text": "loveanddevi@gmail.com",
+                    "href": "mailto:loveanddevi@gmail.com"
+                  },
+                  "editorLabel": "Contact email"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

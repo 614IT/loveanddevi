@@ -7,3 +7,10 @@ export function toParagraphs(text: string | null | undefined): string[] {
 		.map((paragraph) => paragraph.trim())
 		.filter(Boolean);
 }
+
+export function excerpt(text: string, limit: number): string {
+	const clean = text.replace(/\s+/g, " ").trim();
+	const letters = Array.from(clean);
+	if (letters.length <= limit) return clean;
+	return letters.slice(0, limit).join("").replace(/\s+\S*$/, "").trimEnd() + "…";
+}

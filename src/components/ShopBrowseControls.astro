@@ -1,0 +1,46 @@
+---
+import { hasShopFilters, type ShopFilters, type shopAvailability } from "../utils/shop-filters";
+
+interface Props {
+	filters: ShopFilters;
+	categories: { slug: string; label: string }[];
+	availabilityOptions: (typeof shopAvailability)[number][];
+	count: number;
+}
+
+const { filters, categories, availabilityOptions, count } = Astro.props;
+---
+
+<div class="shop-browse">
+	<form class="shop-browse-form" action="/shop" method="get" role="search" aria-label="Shop search">
+		<div class="shop-browse-field shop-browse-query">
+			<label for="shop-browse-query">Find an item</label>
+			<input id="shop-browse-query" type="search" name="q" value={filters.query} placeholder="Item, maker or material" maxlength="120" />
+		</div>
+		{(categories.length > 1 || filters.category) && (
+			<div class="shop-browse-field">
+				<label for="shop-browse-category">Category</label>
+				<select id="shop-browse-category" name="category">
+					<option value="">All categories</option>
+					{categories.map(({ slug, label }) => <option value={slug} selected={slug === filters.category}>{label}</option>)}
+				</select>
+			</div>
+		)}
+		{(availabilityOptions.length > 1 || filters.availability) && (
+			<div class="shop-browse-field">
+				<label for="shop-browse-availability">Availability</label>
+				<select id="shop-browse-availability" name="availability">
+					<option value="">Any availability</option>
+					{availabilityOptions.map(({ value, label }) => <option {value} selected={value === filters.availability?.value}>{label}</option>)}
+				</select>
+			</div>
+		)}
+		<button class="shop-button" type="submit">Search</button>
+	</form>
+	{hasShopFilters(filters) && (
+		<div class="shop-browse-result">
+			<p>{count} {count === 1 ? "item" : "items"}{filters.query && <> for “{filters.query}”</>}</p>
+			<a href="/shop">Clear search and filters</a>
+		</div>
+	)}
+</div>

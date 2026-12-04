@@ -1,26 +1,28 @@
 ---
-import Base from "../layouts/Base.astro";
+import LoveAndDevi from "../layouts/LoveAndDevi.astro";
 ---
 
-<Base title="Page not found">
-	<section class="container empty-state">
-		<p class="display not-found__code">404</p>
-		<h1 class="display empty-state__title">Page not found</h1>
-		<p class="lead">
-			This room is empty. The page you’re looking for doesn’t exist or has moved.
-		</p>
-		<div class="actions">
-			<a href="/" class="btn btn-lg">Go home</a>
-			<a href="/contact" class="btn btn-lg btn-secondary">Contact us</a>
-		</div>
+<LoveAndDevi title="Page not found" robots="noindex">
+	<section class="not-found">
+		<h1>Page not found</h1>
+		<p>The page you’re looking for may have moved.</p>
+		<a href="/">Return home</a>
 	</section>
-</Base>
+</LoveAndDevi>
 
 <style>
-	.not-found__code {
-		font-size: clamp(120px, 22vw, 240px);
-		line-height: 0.85;
-		letter-spacing: var(--tracking-tight);
-		color: var(--color-muted);
+	.not-found {
+		box-sizing: border-box;
+		max-inline-size: 63rem;
+		margin-inline: auto;
+		padding: clamp(3rem, 9vw, 7rem) 1.5rem;
+		color: #26362c;
 	}
+
+	h1 {
+		margin-block: 0;
+		font: 400 clamp(2rem, 6vw, 3.25rem)/1.2 Georgia, serif;
+	}
+
+	a { color: #165f48; }
 </style>

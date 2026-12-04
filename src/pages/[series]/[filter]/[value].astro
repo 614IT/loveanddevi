@@ -1,0 +1,30 @@
+---
+import { decodeSlug } from "emdash";
+import WritingIndex from "../../../components/WritingIndex.astro";
+import { isWritingSeries, monthSlug, writingMonth } from "../../../utils/writing";
+import { getPublishedWriting } from "../../../utils/writing-queries";
+
+const { series, filter, value } = Astro.params;
+if (!isWritingSeries(series) || (filter !== "archives" && filter !== "category") || !value) return Astro.rewrite("/404");
+const slug = decodeSlug(value.replace(/\.html$/, ""));
+if (!slug) return Astro.rewrite("/404");
+if (filter === "category" && slug === "all") return Astro.redirect(`/${series}${Astro.url.search}`, 301);
+if (filter === "archives" && !/^(0[1-9]|1[0-2])-\d{4}$/.test(slug)) return Astro.rewrite("/404");
+
+const { entries, error, cacheHint } = await getPublishedWriting(series);
+if (error) return new Response("Writing archive temporarily unavailable", { status: 503 });
+
+const visible = filter === "archives"
+	? entries.filter(({ data }) => data.publishedAt && monthSlug(data.publishedAt) === slug)
+	: entries.filter(({ data }) => data.terms?.category?.some(term => term.slug === slug));
+if (!visible.length) return Astro.rewrite("/404");
+if (Astro.url.pathname.endsWith(".html")) return Astro.redirect(`/${series}/${filter}/${encodeURIComponent(slug)}${Astro.url.search}`, 301);
+
+const first = visible[0].data;
+const label = filter === "archives"
+	? writingMonth.format(first.publishedAt!)
+	: first.terms?.category?.find(term => term.slug === slug)?.label ?? slug;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+---
+
+<WritingIndex {series} {entries} {visible} {label} />

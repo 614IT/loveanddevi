@@ -1,0 +1,52 @@
+---
+import { getSeoMeta } from "emdash";
+import { EmVBPage, type ResolvedEmVBPage } from "@perkyzz/emvb/astro";
+import { EmVBFormsRuntime } from "@perkyzz/emvb/astro/forms";
+import { EmVBMenuRuntime } from "@perkyzz/emvb/astro/menu";
+import { EmVBTabsRuntime } from "@perkyzz/emvb/astro/tabs";
+import LoveAndDevi from "../layouts/LoveAndDevi.astro";
+import { visualSeoDefaults } from "../utils/visual-seo";
+import VisualPageEditLink from "./VisualPageEditLink.astro";
+
+interface Props {
+	page: ResolvedEmVBPage;
+}
+
+const { page } = Astro.props;
+const data = page.entry.data as { id: string; title?: string };
+const origin = Astro.site?.origin ?? Astro.url.origin;
+const seo = getSeoMeta({ ...page.entry, data }, {
+	siteUrl: origin,
+	path: Astro.url.pathname,
+	...visualSeoDefaults(page.entry.id, origin),
+});
+const overlayHeader = /data-ld-section="(?:home|retreats|archive)-hero"/.test(page.html);
+---
+
+{page.canvasMode === "blank" ? (
+	<EmVBPage page={page} standalone title={seo.title ?? page.title} description={seo.description} seo={seo}>
+		{page.needsFormsRuntime && <EmVBFormsRuntime />}
+		{page.needsTabsRuntime && <EmVBTabsRuntime />}
+		{page.needsMenuRuntime && <EmVBMenuRuntime />}
+		<slot />
+		<VisualPageEditLink collection={page.collection} id={data.id} />
+	</EmVBPage>
+) : (
+	<LoveAndDevi
+		title={seo.title ?? page.title}
+		description={seo.description}
+		image={seo.ogImage}
+		canonical={seo.canonical}
+		robots={seo.robots}
+		overlayHeader={overlayHeader}
+		content={{ collection: page.collection, id: data.id, slug: page.entry.id }}
+	>
+		<EmVBPage page={page}>
+			{page.needsFormsRuntime && <EmVBFormsRuntime />}
+			{page.needsTabsRuntime && <EmVBTabsRuntime />}
+			{page.needsMenuRuntime && <EmVBMenuRuntime />}
+			<slot />
+		</EmVBPage>
+		<VisualPageEditLink slot="page-tools" collection={page.collection} id={data.id} />
+	</LoveAndDevi>
+)}

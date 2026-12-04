@@ -1,0 +1,119 @@
+---
+import { hasPermission } from "@emdash-cms/auth";
+import { Image } from "emdash/ui";
+import { checkoutExampleSlug, productPath, productPhotos, productPrice, productPurchase, productsAdminPath, shopEmail, type ShopProduct, type ShopShippingData } from "../utils/shop";
+import { hasShopFilters, matchesShopFilters, shopAvailability, type ShopFilters } from "../utils/shop-filters";
+import ShopBrowseControls from "./ShopBrowseControls.astro";
+import ShopShippingInfo from "./ShopShippingInfo.astro";
+
+interface Props {
+	products: ShopProduct[];
+	featured: ShopProduct[];
+	examples: ShopProduct[];
+	storefrontEditorPath?: string;
+	shipping?: ShopShippingData;
+	filters: ShopFilters;
+	error: boolean;
+}
+
+const { products, featured, examples, storefrontEditorPath, shipping, error } = Astro.props;
+const canManage = hasPermission(Astro.locals.user, "content:edit_any");
+const checkoutExample = examples.find(({ id }) => id === checkoutExampleSlug);
+const referenceItems = examples.filter(({ id }) => id !== checkoutExampleSlug);
+const liveItems = [...featured, ...products];
+const catalog = [...liveItems, ...referenceItems];
+const categoryLabels = new Map<string, string>();
+for (const { data } of catalog) {
+	for (const { slug, label } of data.terms?.shop_category ?? []) categoryLabels.set(slug, label);
+}
+const categories = [...categoryLabels].map(([slug, label]) => ({ slug, label }))
+	.sort((a, b) => a.label.localeCompare(b.label));
+const filters = { ...Astro.props.filters };
+if (!categoryLabels.has(filters.category)) filters.category = "";
+const filtered = hasShopFilters(filters);
+const statuses = new Map(catalog.map(product => [product.id, productPurchase(product, shipping).status]));
+const currentStatuses = new Set(statuses.values());
+const availabilityOptions = shopAvailability.filter(option => currentStatuses.has(option.label) || option === filters.availability);
+const matches = (product: ShopProduct) => matchesShopFilters(product, filters, statuses.get(product.id));
+const liveSections = filtered ? [{ title: "", items: liveItems.filter(matches) }] : [
+	{ title: "Featured Items", items: featured },
+	{ title: featured.length ? "More from the shop" : "", items: products },
+];
+const sections = [
+	...liveSections,
+	{ title: "Example Items", items: filtered ? referenceItems.filter(matches) : referenceItems },
+].filter(({ items }) => items.length);
+const count = sections.reduce((sum, section) => sum + section.items.length, 0);
+---
+
+<section class="shop-wrap shop-catalog" aria-label="Shop listings">
+	{canManage && (
+		<nav class="shop-tools" aria-label="Shop editing">
+			<a href={productsAdminPath}>Manage products</a>
+			{storefrontEditorPath && <a href={storefrontEditorPath}>Edit storefront</a>}
+		</nav>
+	)}
+	{!error && (catalog.length > 0 || filtered) && (
+		<ShopBrowseControls {filters} {categories} {availabilityOptions} {count} />
+	)}
+	{error ? (
+		<div class="shop-empty">
+			<h2>Shop listings are temporarily unavailable</h2>
+			<p><a href={`mailto:${shopEmail}`}>Contact Love and Devi</a> for shop inquiries.</p>
+		</div>
+	) : sections.length ? (
+		sections.map(({ title, items }) => {
+			const CardTitle = title ? "h3" : "h2";
+			return (
+				<div class="shop-listing">
+					{title && <h2 class="shop-listing-title">{title}</h2>}
+					<ul class="shop-grid">
+						{items.map(product => {
+							const { id, data } = product;
+							const photo = productPhotos(data)[0];
+							const price = productPrice(data);
+							const status = statuses.get(id);
+							return (
+								<li class="shop-card">
+									<a href={productPath(id)}>
+										{photo ? (
+											<Image class="shop-card-photo" image={photo} alt="" width={480} height={480}
+												sizes="(max-width: 550px) calc(100vw - 44px), (max-width: 850px) 45vw, 340px" />
+										) : <div class="shop-card-photo shop-no-photo" aria-hidden="true"></div>}
+										<div class="shop-card-body">
+											<CardTitle>{data.title}</CardTitle>
+											{data.maker && <p>{data.maker}</p>}
+										{(price || status) && (
+												<div class="shop-card-meta">
+													{data.local_example && <span class="shop-reference-price">Reference price</span>}
+													{price && <span>{price}</span>}
+												{status && <span class:list={["shop-stock", { "shop-sold-out": status === "Sold out" }]}>{status}</span>}
+												</div>
+											)}
+										</div>
+									</a>
+								</li>
+							);
+						})}
+					</ul>
+				</div>
+			);
+		})
+	) : filtered ? (
+		<div class="shop-empty">
+			<h2>No matching items</h2>
+			<p>Try another search or adjust the filters.</p>
+		</div>
+	) : (
+		<div class="shop-empty">
+			<h2>Shop opening soon</h2>
+			<p><a href={`mailto:${shopEmail}`}>Contact Love and Devi</a> for shop inquiries.</p>
+		</div>
+	)}
+	{checkoutExample && !error && !filtered && (
+		<p class="shop-checkout-example-link">
+			<a href={productPath(checkoutExample.id)}>Try the Buy now demo</a>
+		</p>
+	)}
+	<ShopShippingInfo {shipping} />
+</section>

@@ -1,0 +1,404 @@
+{
+  "title": "Retreats",
+  "layout": {
+    "schemaVersion": 18,
+    "root": {
+      "id": "kpv7vm98",
+      "type": "container",
+      "props": {},
+      "style": {
+        "flexDirection": "column"
+      },
+      "children": [
+        {
+          "id": "91wwe0dc",
+          "type": "container",
+          "props": {
+            "tag": "section"
+          },
+          "style": {
+            "flexDirection": "column",
+            "backgroundImage": "/images/optimized/retreats-hero-1500.webp",
+            "backgroundSize": "cover",
+            "backgroundRepeat": "no-repeat",
+            "overlay": {
+              "color": "#000000",
+              "opacity": 0.2
+            }
+          },
+          "children": [
+            {
+              "id": "ld-hero-content",
+              "type": "container",
+              "props": {},
+              "editorLabel": "Header content",
+              "style": {
+                "flexDirection": "column",
+                "gap": {
+                  "value": 0,
+                  "unit": "px"
+                }
+              },
+              "children": [
+                {
+                  "id": "l9jzesor",
+                  "type": "text",
+                  "props": {
+                    "text": "“And you? When will you begin that long journey into yourself?”\n― Rumi",
+                    "marks": [
+                      {
+                        "start": 0,
+                        "end": 63,
+                        "bold": true,
+                        "color": "#f8c7a9"
+                      },
+                      {
+                        "start": 64,
+                        "end": 66,
+                        "color": "#f8c7a9"
+                      },
+                      {
+                        "start": 66,
+                        "end": 70,
+                        "color": "#e9a476",
+                        "href": "https://www.goodreads.com/author/show/875661.Rumi"
+                      }
+                    ]
+                  },
+                  "editorLabel": "Opening quote",
+                  "attributes": [
+                    {
+                      "name": "data-ld-element",
+                      "value": "retreats-quote"
+                    }
+                  ]
+                },
+                {
+                  "id": "ld-retreat-intro",
+                  "type": "container",
+                  "props": {},
+                  "style": {
+                    "flexDirection": "column",
+                    "gap": {
+                      "value": 14,
+                      "unit": "px"
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "ld-retreats-title",
+                      "type": "heading",
+                      "props": {
+                        "level": 1,
+                        "text": "Love and Devi Medicine Retreats"
+                      },
+                      "style": {
+                        "color": "#fff7e2"
+                      },
+                      "attributes": [
+                        {
+                          "name": "data-ld-element",
+                          "value": "retreats-title"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "ld-retreat-inquiry",
+                      "type": "link",
+                      "props": {
+                        "text": "Inquire about a retreat",
+                        "href": "/prices-and-bookings"
+                      },
+                      "attributes": [
+                        {
+                          "name": "data-ld-action",
+                          "value": "primary"
+                        }
+                      ]
+                    }
+                  ],
+                  "attributes": [
+                    {
+                      "name": "data-ld-element",
+                      "value": "retreats-intro"
+                    }
+                  ]
+                },
+                {
+                  "id": "5id0ekze",
+                  "type": "image",
+                  "props": {
+                    "src": "/images/optimized/retreats_orig-988.webp",
+                    "alt": "Love and Devi Medicine Retreats flyer with a portrait in the Amazon",
+                    "width": 988,
+                    "height": 1280,
+                    "sources": [
+                      {
+                        "src": "/images/optimized/retreats_orig-720.webp",
+                        "width": 720
+                      }
+                    ]
+                  },
+                  "style": {
+                    "maxWidth": {
+                      "value": 100,
+                      "unit": "%"
+                    }
+                  },
+                  "editorLabel": "Retreats flyer",
+                  "attributes": [
+                    {
+                      "name": "data-ld-element",
+                      "value": "retreats-lead"
+                    }
+                  ]
+                },
+                {
+                  "id": "bi9ksa5r",
+                  "type": "list",
+                  "props": {
+                    "items": [
+                      "Ayahuasca Retreat",
+                      "Kambo Training Expeditions",
+                      "Plant Dietas",
+                      "Indigenous Adventure"
+                    ]
+                  },
+                  "editorLabel": "Retreat programs"
+                },
+                {
+                  "id": "39w4wwcr",
+                  "type": "text",
+                  "props": {
+                    "text": "Please contact us to learn about these different programs.\n​*Programs are flexible and can include any activities we offer.",
+                    "marks": [
+                      {
+                        "start": 0,
+                        "end": 123,
+                        "bold": true,
+                        "color": "#eef900"
+                      }
+                    ]
+                  },
+                  "editorLabel": "Program invitation"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "data-ld-width",
+                  "value": "content"
+                }
+              ]
+            }
+          ],
+          "editorLabel": "Retreats header",
+          "attributes": [
+            {
+              "name": "data-ld-section",
+              "value": "retreats-hero"
+            }
+          ],
+          "devices": {
+            "mobile": {
+              "backgroundImage": "/images/optimized/retreats-hero-768.webp"
+            }
+          }
+        },
+        {
+          "id": "otwxkmy6",
+          "type": "container",
+          "props": {
+            "tag": "section"
+          },
+          "style": {
+            "flexDirection": "column",
+            "backgroundColor": "#db82bf"
+          },
+          "htmlId": "wsite-content",
+          "children": [
+            {
+              "id": "ld-details-content",
+              "type": "container",
+              "props": {},
+              "editorLabel": "Retreats information",
+              "style": {
+                "flexDirection": "column",
+                "gap": {
+                  "value": 16,
+                  "unit": "px"
+                }
+              },
+              "children": [
+                {
+                  "id": "2yjl5k3t",
+                  "type": "text",
+                  "props": {
+                    "text": "Love and Devi works alongside Indigenous practitioners in the Amazon to host personalized and group retreats."
+                  }
+                },
+                {
+                  "id": "ld-retreat-arrival",
+                  "type": "text",
+                  "props": {
+                    "text": "Retreats begin in Iquitos, Peru. The activities you choose help determine which part of the Amazon we visit."
+                  }
+                },
+                {
+                  "id": "ld-retreat-groups",
+                  "type": "text",
+                  "props": {
+                    "text": "Families, friends and fellow journeyers can ask about current dates and group options."
+                  }
+                },
+                {
+                  "id": "wgoswpmx",
+                  "type": "image",
+                  "props": {
+                    "src": "/images/img-5836.jpg",
+                    "alt": "A woman outdoors with a small animal resting in her lap"
+                  },
+                  "style": {
+                    "maxWidth": {
+                      "value": 100,
+                      "unit": "%"
+                    }
+                  },
+                  "editorLabel": "Retreat photo"
+                },
+                {
+                  "id": "chysv240",
+                  "type": "container",
+                  "props": {},
+                  "style": {
+                    "flexDirection": "column",
+                    "gap": {
+                      "value": 16,
+                      "unit": "px"
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "c7iwpyzu",
+                      "type": "text",
+                      "props": {
+                        "text": "The retreats can encompass many activities, such as:",
+                        "marks": [
+                          {
+                            "start": 0,
+                            "end": 52,
+                            "color": "#2a2a2a"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "djt5l8f2",
+                      "type": "list",
+                      "props": {
+                        "items": [
+                          "Jungle exploration",
+                          "Observation and swimming with pink and grey dolphins",
+                          "Observation of 13 species of monkeys in their natural state",
+                          "Participation in medicinal plant ceremonies with native shipibo shamans",
+                          "Hiking in primary jungle (low and high jungle)",
+                          "Explanation of medicinal plants",
+                          "Observation of sloths in their natural state (perezosos)",
+                          "Night jungle walk to search for tarantulas, snakes, scorpions, frogs, toads, jaguars, insects and much more",
+                          "Observation of giant lily pads (water lily Victoria Regia)",
+                          "Camping or lodge accommodation (flexible)",
+                          "Visits to native villages / local communities",
+                          "Search for kambo frog to excrete medicine",
+                          "Working one on one with indigneous medicine people",
+                          "And much more..."
+                        ]
+                      }
+                    },
+                    {
+                      "id": "fl45640d",
+                      "type": "text",
+                      "props": {
+                        "text": "All the activities are flexible according to your personal interests.\n\nAll food is included in the price as well as transportation to and from the lodge (located in the jungle) and Iquitos, Peru.\n(**Flights to Peru and accommodation in Iquitos are not included.)",
+                        "marks": [
+                          {
+                            "start": 0,
+                            "end": 69,
+                            "color": "#151e24"
+                          },
+                          {
+                            "start": 71,
+                            "end": 195,
+                            "color": "#151e24"
+                          },
+                          {
+                            "start": 196,
+                            "end": 262,
+                            "color": "#151e24"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "editorLabel": "Retreat activities and arrangements"
+                },
+                {
+                  "id": "38x98l4o",
+                  "type": "link",
+                  "props": {
+                    "text": "Guest Reviews",
+                    "href": "https://www.tripadvisor.com/Attraction_Review-g294315-d10842997-Reviews-Kambo_Jungle_Expeditions-Iquitos_Loreto_Region.html"
+                  }
+                },
+                {
+                  "id": "9zuou4tz",
+                  "type": "video",
+                  "props": {
+                    "url": "https://www.youtube.com/watch?v=eW7Nl9wiBUI",
+                    "title": "Enjoying a lovely boat ride, with breeze in our hair"
+                  },
+                  "editorLabel": "Boat ride video"
+                },
+                {
+                  "id": "jqw0bvx1",
+                  "type": "text",
+                  "props": {
+                    "text": "​May mother earth grant her blessings for those who seek with gratitude.",
+                    "marks": [
+                      {
+                        "start": 0,
+                        "end": 1,
+                        "color": "#151e24"
+                      },
+                      {
+                        "start": 1,
+                        "end": 72,
+                        "bold": true,
+                        "color": "#24678d"
+                      }
+                    ]
+                  },
+                  "style": {
+                    "textAlign": "left"
+                  }
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "data-ld-width",
+                  "value": "content"
+                }
+              ]
+            }
+          ],
+          "editorLabel": "Retreats details",
+          "attributes": [
+            {
+              "name": "data-ld-section",
+              "value": "retreats-details"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "canvas_mode": "site-layout"
+}

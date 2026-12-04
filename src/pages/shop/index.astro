@@ -1,0 +1,45 @@
+---
+import ShopCatalog from "../../components/ShopCatalog.astro";
+import VisualPage from "../../components/VisualPage.astro";
+import "../../styles/shop.css";
+import { getPublishedProducts, getStorefront, storefrontCollection } from "../../utils/shop";
+import { hasShopFilters, readShopFilters } from "../../utils/shop-filters";
+import { resolveVisualPage } from "../../utils/visual-page";
+
+const page = await resolveVisualPage(Astro, { slug: "shop" });
+if (!page) return Astro.rewrite("/404");
+
+const [catalog, storefront] = await Promise.all([getPublishedProducts(), getStorefront()]);
+const examples = import.meta.env.DEV ? catalog.entries.filter(entry => entry.data.local_example) : [];
+const filters = readShopFilters(Astro.url.searchParams);
+const filtered = hasShopFilters(filters);
+if (catalog.error) {
+	Astro.response.status = 503;
+}
+if (filtered) Astro.response.headers.set("X-Robots-Tag", "noindex");
+if (filtered || Astro.locals.user || page.isPreview || storefront.isPreview || examples.length || catalog.error || storefront.error) {
+	Astro.response.headers.set("Cache-Control", "private, no-store");
+	Astro.cache?.set(false);
+} else if (Astro.cache?.enabled) {
+	Astro.cache.set(catalog.cacheHint);
+	for (const hint of storefront.hints) if (hint) Astro.cache.set(hint);
+}
+
+// Only published products enter the grid, even in a preview of a reordering.
+const available = new Map(catalog.entries.filter(entry => !entry.data.local_example).map(entry => [entry.id, entry]));
+const featured = storefront.featuredSlugs.flatMap(slug => {
+	const product = available.get(slug);
+	if (!product) return [];
+	available.delete(slug);
+	return [product];
+});
+const products = [...available.values()];
+const settingsId = storefront.entry?.data.id;
+const storefrontEditorPath = settingsId
+	? `/_emdash/admin/content/${storefrontCollection}/${encodeURIComponent(settingsId)}`
+	: undefined;
+---
+
+<VisualPage {page}>
+	<ShopCatalog {products} {featured} {examples} {filters} {storefrontEditorPath} shipping={storefront.entry?.data} error={Boolean(catalog.error)} />
+</VisualPage>

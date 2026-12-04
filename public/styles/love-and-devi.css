@@ -1,0 +1,653 @@
+@import url("https://fonts.googleapis.com/css2?family=Dosis:wght@700&family=Josefin+Slab:wght@700&display=swap");
+
+.love-and-devi-site {
+	margin: 0;
+	background: #232323;
+	color: #fff;
+	font: 1rem/1.6 system-ui, sans-serif;
+}
+
+.love-and-devi-site main {
+	background: #f9f6ef;
+	color: #272027;
+}
+
+.ld-sr-only,
+.ld-skip-link:not(:focus) {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	padding: 0;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.ld-skip-link:focus {
+	position: absolute;
+	z-index: 20;
+	inset: 6px auto auto 6px;
+	padding: 8px 12px;
+	background: #fff;
+	color: #232323;
+}
+
+.ld-header {
+	box-sizing: border-box;
+	position: relative;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	min-block-size: 76px;
+	padding: 12px clamp(20px, 2.8vw, 40px);
+	background: #232323;
+	color: #fff;
+}
+
+.ld-header--overlay {
+	position: absolute;
+	inset: 0 0 auto;
+	background: transparent;
+}
+
+.ld-header a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.ld-wordmark {
+	flex: none;
+	font: 700 1.5rem/1 "Dosis", "Arial Narrow", sans-serif;
+	letter-spacing: .03em;
+	text-transform: uppercase;
+}
+
+.ld-nav-list,
+.ld-subnav {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ld-nav-list {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.ld-nav-group {
+	position: relative;
+}
+
+.ld-nav-link {
+	display: block;
+	border: 2px solid transparent;
+	border-radius: 2px;
+	padding: 6px 11px;
+	font-size: .875rem;
+	letter-spacing: .045em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	transition: border-color 160ms ease, text-shadow 250ms ease;
+}
+
+.ld-nav-link:hover,
+.ld-nav-link:focus-visible,
+.ld-nav-link[aria-current="page"] {
+	border-color: #fff;
+}
+
+.ld-shop-nav-icon {
+	margin-inline-end: .35em;
+	vertical-align: -.22em;
+}
+
+.ld-subnav {
+	position: absolute;
+	inset: 100% 0 auto auto;
+	display: none;
+	min-inline-size: max-content;
+	padding: 6px 0;
+	background: #232323;
+}
+
+.ld-nav-group:hover .ld-subnav,
+.ld-nav-group:focus-within .ld-subnav {
+	display: block;
+}
+
+.ld-subnav a {
+	display: block;
+	padding: 8px 16px;
+	font-size: .875rem;
+}
+
+.ld-subnav a:hover,
+.ld-subnav a:focus-visible {
+	background: #424642;
+}
+
+.ld-menu-toggle {
+	display: none;
+}
+
+.ld-footer {
+	box-sizing: border-box;
+	max-inline-size: 1010px;
+	margin-inline: auto;
+	padding: 32px 25px 26px;
+	color: #c4c4c4;
+	font-size: .8125rem;
+	text-align: end;
+}
+
+.emvb-root [data-ld-section] {
+	box-sizing: border-box;
+	inline-size: 100%;
+}
+
+.emvb-root [data-ld-section="shop-intro"] {
+	max-inline-size: 72rem;
+	margin-inline: auto;
+	padding: clamp(2.6rem, 7vw, 5.25rem) clamp(22px, 5vw, 52px) clamp(1.45rem, 4vw, 2.75rem);
+	gap: 12px;
+	color: #26362c;
+}
+
+.emvb-root [data-ld-element="shop-title"] {
+	gap: clamp(.65rem, 1.4vw, 1.1rem);
+}
+
+.emvb-root [data-ld-element="shop-title"] .emvb-icon {
+	flex: none;
+	inline-size: clamp(2.15rem, 4.2vw, 3.4rem);
+}
+
+.emvb-root [data-ld-element="shop-title"] .emvb-icon svg {
+	inline-size: 100%;
+	block-size: auto;
+}
+
+.emvb-root [data-ld-section="shop-intro"] h1 {
+	margin: 0;
+	font: 400 clamp(3rem, 7vw, 5.5rem)/1 Georgia, serif;
+	letter-spacing: -.035em;
+}
+
+.emvb-root [data-ld-section="retreats-hero"] {
+	background-position: center 69%;
+	padding-block: 88px 52px;
+	color: #fff;
+}
+
+.emvb-root [data-ld-width="content"] {
+	box-sizing: border-box;
+	inline-size: min(calc(100% - 50px), 960px);
+	margin-inline: auto;
+}
+
+.emvb-root [data-ld-section="home-hero"] {
+	background-color: #232323;
+	background-position: center 10%;
+	background-size: cover;
+	color: #fff;
+}
+
+.emvb-root [data-ld-section="home-hero"] [data-ld-width] {
+	position: relative;
+	min-block-size: max(580px, 100svh);
+}
+
+.emvb-root :is([data-ld-element="home-welcome"], [data-ld-element="home-message"]:not([data-ld-element="home-welcome"] *)) {
+	position: absolute;
+	inset: 43% 0 auto auto;
+	inline-size: min(29rem, 49%);
+}
+
+.emvb-root [data-ld-element="home-message"] {
+	position: relative;
+	isolation: isolate;
+	margin: 0;
+	color: #fff2d2;
+	font: 700 clamp(1.5rem, 2.15vw, 2.28rem)/1.28 "Josefin Slab", Georgia, serif;
+	text-align: end;
+	text-wrap: balance;
+	text-shadow: 0 1px 3px #0e1c12, 0 2px 9px #0e1c12b3;
+}
+
+.emvb-root [data-ld-element="home-message"]::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: -2.4rem -22px -2.4rem -3.25rem;
+	background: radial-gradient(ellipse closest-side, #0e1c1200 30%, #0e1c12a9 65%, #0e1c125c 84%, #0e1c121a 95%, transparent);
+	pointer-events: none;
+}
+
+.emvb-root [data-ld-element="home-social"] {
+	position: absolute;
+	inset: auto 0 48px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+}
+
+.emvb-root [data-ld-element="home-retreat-link"] {
+	margin-inline-end: auto;
+}
+
+.emvb-root [data-ld-element="home-social"] a {
+	border-radius: 2rem;
+	padding: 4px 11px;
+	background: #232323e0;
+	color: #fff;
+	font-size: .8125rem;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.emvb-root [data-ld-element="home-social"] a:hover,
+.emvb-root [data-ld-element="home-social"] a:focus-visible {
+	background: #444;
+}
+
+.emvb-root [data-ld-element="home-social"] a.emvb-icon-link {
+	box-sizing: border-box;
+	inline-size: 44px;
+	block-size: 44px;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+}
+
+.emvb-root [data-ld-element="home-social"] a.emvb-icon-link:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.emvb-root [data-ld-element="home-location"] {
+	position: absolute;
+	inset: auto 0 10px auto;
+	margin: 0;
+	color: #fff;
+	font-size: .8125rem;
+	text-align: end;
+	text-shadow: 0 1px 3px #000;
+}
+
+.emvb-root [data-ld-section="home-details"] {
+	padding-block: 54px;
+	color: #fffbe7;
+	text-align: center;
+}
+
+.emvb-root [data-ld-section="home-details"] img {
+	display: block;
+	max-inline-size: 100%;
+	block-size: auto;
+	margin-inline: auto;
+}
+
+.emvb-root [data-ld-section="home-details"] a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.emvb-root [data-ld-element="retreats-quote"] {
+	margin-block-end: 40px;
+	color: #ffc9a6;
+	font: 700 1.5rem/1.38 "Josefin Slab", Georgia, serif;
+	text-align: center;
+}
+
+.emvb-root [data-ld-element="retreats-quote"] p {
+	margin: 0;
+}
+
+.emvb-root [data-ld-element="retreats-intro"] {
+	align-items: flex-start;
+	margin-block-end: 24px;
+}
+
+.emvb-root [data-ld-element="retreats-title"] {
+	margin: 0;
+	font: 700 clamp(1.85rem, 5vw, 3rem)/1.15 "Dosis", system-ui, sans-serif;
+	text-shadow: 0 2px 12px #000b;
+}
+
+.emvb-root [data-ld-element="retreats-lead"] img {
+	display: block;
+	inline-size: 100%;
+	block-size: auto;
+}
+
+.emvb-root [data-ld-section="retreats-details"] {
+	padding-block: 52px;
+	color: #272027;
+	font: 1rem/1.7 system-ui, sans-serif;
+}
+
+.emvb-root [data-ld-section="retreats-details"] a {
+	color: #412345;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.emvb-root [data-ld-section="retreats-details"] iframe {
+	max-inline-size: 100%;
+}
+
+.emvb-root [data-ld-section="archive-hero"] {
+	justify-content: center;
+	padding-block: 108px 54px;
+	background-position: center;
+	color: #fff;
+}
+
+.emvb-root [data-ld-section="archive-hero"][data-ld-page="constructed-thoughts"] { background-position: center 31.77%; }
+.emvb-root [data-ld-section="archive-hero"][data-ld-page="journey-into-self"] { background-position: center 33.41%; }
+.emvb-root [data-ld-section="archive-hero"][data-ld-page="kambo-practitioners"] { background-position: center bottom; }
+.emvb-root [data-ld-section="archive-hero"][data-ld-page="once-upon-a-time"] { background-position: 58.3% 24.14%; }
+.emvb-root [data-ld-section="archive-hero"][data-ld-page="prices-and-bookings"] { background-position: center 63.31%; }
+
+.emvb-root [data-ld-width="archive"] {
+	box-sizing: border-box;
+	inline-size: min(100%, 1010px);
+	margin-inline: auto;
+	padding-inline: clamp(20px, 4vw, 26px);
+}
+
+.emvb-root [data-ld-section="archive-hero"] [data-ld-width="archive"] {
+	gap: 18px;
+}
+
+.emvb-root [data-ld-section="archive-hero"] h1 {
+	margin: 0;
+	font: 700 clamp(2.2rem, 5.5vw, 4rem)/1.1 "Dosis", system-ui, sans-serif;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	text-shadow: 0 2px 14px #0009;
+}
+
+.emvb-root [data-ld-section="archive-hero"] p {
+	margin: 0;
+	font: 700 clamp(1.125rem, 2.4vw, 1.5rem)/1.45 "Josefin Slab", Georgia, serif;
+	text-shadow: 0 2px 12px #000b;
+}
+
+.emvb-root [data-ld-section="archive-details"] {
+	padding-block: clamp(32px, 5vw, 58px);
+	font: 1rem/1.65 system-ui, sans-serif;
+	overflow-wrap: anywhere;
+}
+
+.emvb-root [data-ld-section="archive-details"] [data-ld-width="archive"] {
+	gap: 20px;
+}
+
+.emvb-root [data-ld-section="archive-details"] :is(h1, h2, h3) {
+	margin: .45em 0 .18em;
+	font-family: "Dosis", system-ui, sans-serif;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.emvb-root [data-ld-section="archive-details"] h1 { font-size: clamp(2rem, 4.3vw, 3rem); }
+.emvb-root [data-ld-section="archive-details"] h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+.emvb-root [data-ld-section="archive-details"] h3 { font-size: 1.3rem; }
+
+.emvb-root [data-ld-section="archive-details"] p {
+	margin: 0;
+	max-inline-size: 75ch;
+}
+
+.emvb-root [data-ld-section="archive-details"] :is(img, video, iframe) {
+	max-inline-size: 100%;
+}
+
+.emvb-root [data-ld-section="archive-details"] a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: .18em;
+}
+
+.emvb-root [data-ld-section="archive-details"] a:hover {
+	text-decoration-thickness: .16em;
+}
+
+.emvb-root [data-ld-layout="gallery"] img {
+	inline-size: 100%;
+	block-size: auto;
+}
+
+.emvb-root a[data-ld-action] {
+	display: inline-flex;
+	align-items: center;
+	align-self: flex-start;
+	box-sizing: border-box;
+	min-block-size: 44px;
+	padding: 10px 17px;
+	border: 1px solid transparent;
+	border-radius: .3rem;
+	background: #fff0bd;
+	color: #252c20;
+	font: 600 1rem/1.25 system-ui, sans-serif;
+	text-decoration: none;
+}
+
+.emvb-root a[data-ld-action="secondary"] {
+	border-color: currentColor;
+	background: transparent;
+	color: inherit;
+}
+
+.emvb-root a[data-ld-action]:hover {
+	text-decoration: underline;
+	text-underline-offset: .16em;
+}
+
+.emvb-root a[data-ld-action]:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 4px;
+}
+
+.emvb-root [data-ld-element="home-welcome"] a[data-ld-action] {
+	align-self: flex-end;
+}
+
+.emvb-root [data-ld-element="booking-section"] + [data-ld-element="booking-section"] {
+	padding-block-start: 18px;
+	border-block-start: 1px solid #ffffff60;
+}
+
+.ld-footer a {
+	color: inherit;
+	text-underline-offset: .18em;
+}
+
+@media (width > 800px) {
+	.ld-header {
+		position: sticky;
+		inset-block-start: 0;
+	}
+
+	.ld-header--overlay {
+		position: fixed;
+		transition: background-color 250ms ease;
+	}
+
+	.ld-header--overlay[data-scrolled] {
+		background-color: rgba(35, 35, 35, .95);
+	}
+
+	.ld-nav-link {
+		font-weight: 800;
+	}
+
+	.ld-nav-link .ld-shop-nav-icon {
+		stroke: currentColor;
+		stroke-width: 8;
+		stroke-linejoin: round;
+	}
+
+	.ld-wordmark {
+		transition: text-shadow 250ms ease;
+	}
+
+	.ld-header--overlay:not([data-scrolled]) :is(.ld-nav-link, .ld-wordmark) {
+		text-shadow: 0 1px 2px #101a12e0, 0 1px 5px #101a1299;
+	}
+}
+
+@media (800px < width <= 980px) {
+	.ld-header {
+		gap: 16px;
+	}
+
+	.ld-nav-list {
+		gap: 4px;
+	}
+
+	.ld-nav-link {
+		padding-inline: 6px;
+		font-size: .8125rem;
+	}
+}
+
+@media (max-width: 800px) {
+	.ld-header {
+		min-block-size: 50px;
+		padding: 4px 14px 4px 20px;
+		background: #232323ee;
+	}
+
+	.ld-wordmark {
+		font-size: 1.25rem;
+	}
+
+	.ld-menu-toggle {
+		display: grid;
+		place-items: center;
+		inline-size: 44px;
+		block-size: 42px;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+	}
+
+	.ld-menu-icon {
+		display: block;
+		inline-size: 22px;
+		block-size: 2px;
+		background: currentColor;
+		box-shadow: 0 -8px currentColor, 0 8px currentColor;
+	}
+
+	.ld-header nav {
+		position: absolute;
+		inset: 100% 0 auto;
+		display: none;
+		max-block-size: calc(100dvh - 50px);
+		overflow: auto;
+		padding: 10px 16px 18px;
+		background: #232323;
+	}
+
+	.ld-header nav[data-open="true"] {
+		display: block;
+	}
+
+	.ld-nav-list,
+	.ld-subnav {
+		display: block;
+	}
+
+	.ld-subnav {
+		position: static;
+		padding: 0 0 6px 12px;
+	}
+
+	.emvb-root [data-ld-section="retreats-hero"] {
+		padding-block-start: 96px;
+	}
+
+	.emvb-root :is([data-ld-element="home-welcome"], [data-ld-element="home-message"]:not([data-ld-element="home-welcome"] *)) {
+		inset: clamp(15rem, 41%, 21.5rem) 0 auto;
+		inline-size: min(22rem, 100%);
+		margin-inline: auto;
+	}
+
+	.emvb-root [data-ld-element="home-message"] {
+		font-size: clamp(1.5rem, 5.8vw, 1.9rem);
+		text-align: center;
+	}
+
+	.emvb-root [data-ld-element="home-message"]::before {
+		inset-inline: -20px;
+	}
+
+	.emvb-root [data-ld-element="home-social"] {
+		inset-block-end: 56px;
+	}
+
+	body:has(.ld-visual-edit--builder) .emvb-root [data-ld-element="home-social"] {
+		inset-block-end: calc(50px + max(14px, env(safe-area-inset-bottom)));
+	}
+
+	.emvb-root [data-ld-section="home-hero"] {
+		background-position: center 50px;
+		background-size: auto max(100%, 1250px);
+	}
+
+	.emvb-root [data-ld-section="home-hero"] [data-ld-width] {
+		min-block-size: max(660px, 100svh);
+	}
+
+	.emvb-root [data-ld-section="archive-hero"] {
+		min-block-size: clamp(280px, 104vw, 440px) !important;
+		padding-block: 84px 35px;
+	}
+
+	.emvb-root [data-ld-layout="columns"] {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.emvb-root [data-ld-layout="gallery"] {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+}
+
+@media (max-width: 420px) {
+	.emvb-root [data-ld-element="home-social"] {
+		gap: 4px;
+	}
+
+	.emvb-root [data-ld-element="home-social"] a {
+		padding-inline: 7px;
+	}
+}
+
+@media (max-width: 375px) {
+	.emvb-root [data-ld-element="home-social"] {
+		inset-inline: -13px;
+	}
+
+	.emvb-root [data-ld-element="home-social"] a {
+		font-size: .75rem;
+		padding-inline: 6px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ld-wordmark,
+	.ld-nav-link,
+	.ld-header--overlay {
+		transition: none;
+	}
+}

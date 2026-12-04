@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{{title}} - Love and Devi</title>
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="stylesheet" href="/styles/love-and-devi.css" />
+		<style>
+			body {
+				position: relative;
+				isolation: isolate;
+				display: grid;
+				grid-template-rows: auto 1fr;
+				box-sizing: border-box;
+				min-block-size: 100svh;
+				margin: 0;
+				padding: clamp(1.5rem, 5vw, 5rem);
+				background: #102319;
+				color: #f9f6ef;
+				font: 1rem/1.65 system-ui, sans-serif;
+			}
+
+			picture, picture::after {
+				position: absolute;
+				inset: 0;
+			}
+
+			picture {
+				z-index: -1;
+			}
+
+			picture::after {
+				content: "";
+				background: linear-gradient(90deg, #101e14ed 2%, #101e14ca 27%, #101e1470 44%, #12301e16 76%);
+			}
+
+			img {
+				inline-size: 100%;
+				block-size: 100%;
+				object-fit: cover;
+				object-position: 44% center;
+			}
+
+			main {
+				align-self: center;
+				max-inline-size: 32rem;
+				padding-block: 3rem 4rem;
+			}
+
+			h1 {
+				margin: 0;
+				font: 700 clamp(2.6rem, 5.5vw, 5rem)/1.05 "Josefin Slab", Georgia, serif;
+				text-wrap: balance;
+			}
+
+			a {
+				display: inline-flex;
+				align-items: center;
+				min-block-size: 44px;
+				margin-block-start: 1.25rem;
+				color: #ffe4a8;
+				text-underline-offset: 0.25em;
+			}
+
+			a:hover {
+				color: #fff4d6;
+			}
+
+			a:focus-visible {
+				outline: 2px solid currentColor;
+				outline-offset: 5px;
+			}
+
+			@media (max-width: 700px) {
+				picture::after {
+					background: linear-gradient(180deg, #101e14b8 0%, #101e142e 28%, #101e14eb 71%, #101e14fd 100%);
+				}
+
+				main {
+					align-self: end;
+					padding-block: 4rem 1rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<picture aria-hidden="true">
+			<source media="(max-width: 700px)" srcset="/images/optimized/home-hero-768.webp" />
+			<img src="/images/optimized/home-hero-1500.webp" alt="" fetchpriority="high" />
+		</picture>
+		<header class="ld-wordmark">Love and Devi</header>
+		<main>
+			<h1>We'll Be Right Back</h1>
+			<a href="mailto:loveanddevi@gmail.com">Email Love and Devi</a>
+		</main>
+	</body>
+</html>

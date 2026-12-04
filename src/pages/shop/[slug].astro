@@ -1,0 +1,139 @@
+---
+import { hasPermission } from "@emdash-cms/auth";
+import { decodeSlug, extractPlainText, getSeoMeta, sanitizeHref } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import checkoutExample from "../../../seed/shop-examples/checkout-item.json";
+import ShopPhotoViewer from "../../components/ShopPhotoViewer.astro";
+import ShopShippingInfo from "../../components/ShopShippingInfo.astro";
+import VisualPageEditLink from "../../components/VisualPageEditLink.astro";
+import LoveAndDevi from "../../layouts/LoveAndDevi.astro";
+import "../../styles/shop.css";
+import {
+	checkoutExampleSlug, getShopProduct, getShopShipping, productPath, productPhotos, productPrice,
+	productPurchase, productsCollection, shopEmail, storefrontCollection,
+} from "../../utils/shop";
+import { excerpt } from "../../utils/text";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry, cacheHint, isPreview } = await getShopProduct(slug);
+if (!entry || (entry.data.local_example && !import.meta.env.DEV)) return Astro.rewrite("/404");
+const { data } = entry;
+const example = data.local_example && entry.id === checkoutExampleSlug;
+const storefront = data.local_example ? null : await getShopShipping();
+const shipping = example ? checkoutExample.shipping : storefront?.entry?.data;
+
+if (Astro.locals.user || isPreview || data.local_example || storefront?.error) {
+	Astro.response.headers.set("Cache-Control", "private, no-store");
+	Astro.cache?.set(false);
+} else if (Astro.cache?.enabled) {
+	Astro.cache.set(cacheHint);
+	if (storefront) Astro.cache.set(storefront.cacheHint);
+}
+
+const photos = productPhotos(data).map((image, index) => {
+	const key = image.meta?.storageKey;
+	const url = typeof key === "string" ? Astro.locals.emdash?.getPublicMediaUrl?.(key) ?? image.src : image.src;
+	return {
+		image,
+		href: url ? sanitizeHref(url) ?? undefined : undefined,
+		alt: image.alt || (index ? `${data.title}, photo ${index + 1}` : data.title),
+	};
+});
+const [cover, ...gallery] = photos;
+const CoverElement = cover?.href ? "a" : "div";
+const specs = [
+	{ label: "Dimensions", value: data.dimensions?.trim() || (example ? checkoutExample.data.dimensions : undefined) },
+	{ label: "Materials", value: data.materials?.trim() || (example ? checkoutExample.data.materials : undefined) },
+].filter(row => row.value);
+const price = productPrice(data);
+const { buyLink, status, missing } = productPurchase(entry, shipping);
+const canManage = hasPermission(Astro.locals.user, "content:edit_any");
+const storefrontId = storefront?.entry?.data.id;
+const path = productPath(entry.id);
+const origin = Astro.site?.origin ?? Astro.url.origin;
+const seo = getSeoMeta(entry, {
+	siteUrl: origin,
+	path,
+	defaultDescription: excerpt(extractPlainText(data.content), 160),
+	defaultOgImage: cover?.href ? new URL(cover.href, origin).href : undefined,
+});
+const subject = encodeURIComponent(`Shop inquiry: ${data.title}`);
+const body = encodeURIComponent(`Hello, I’d like to ask about ${data.title}.\n\n${new URL(path, origin).href}\n`);
+const inquiry = `mailto:${shopEmail}?subject=${subject}&body=${body}`;
+---
+
+<LoveAndDevi
+	title={seo.title || data.title}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={isPreview || data.local_example ? "noindex, nofollow" : seo.robots}
+	content={{ collection: productsCollection, id: data.id, slug: entry.id }}
+>
+	<div class="shop-wrap shop-detail">
+		<a class="shop-back" href="/shop">← Back to shop</a>
+		<article class:list={["shop-product", { "shop-product--photo": cover }]}>
+			{cover && (
+				<CoverElement class="shop-photo" href={cover.href} data-shop-photo={cover.href ? "" : undefined}
+					aria-label={cover.href ? `Enlarge photo of ${cover.alt}` : undefined}>
+					<Image class="shop-product-cover" image={cover.image} alt={cover.alt} width={850}
+						sizes="(max-width: 720px) calc(100vw - 44px), 53vw" priority />
+					{cover.href && <span class="shop-photo-enlarge">Enlarge photo</span>}
+				</CoverElement>
+			)}
+			<div class="shop-product-info">
+				<h1>{data.title}</h1>
+				{data.maker && <p class="shop-maker">{data.maker}</p>}
+				{data.local_example && <p class="shop-maker">Example listing</p>}
+				{(price || !data.local_example) && (
+					<div class="shop-product-meta">
+						{data.local_example && <span class="shop-reference-price">{buyLink ? "Demo price" : "Reference price"}</span>}
+						{price && <span>{price}</span>}
+						{status && <span class:list={["shop-stock", { "shop-sold-out": status === "Sold out" }]}>{status}</span>}
+					</div>
+				)}
+				{specs.length > 0 && <dl class="shop-facts">{specs.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+				{cover && data.exact_piece && <p class="shop-exact-piece">The photos show the exact piece you’ll receive.</p>}
+				<ShopShippingInfo {shipping} example={example} />
+				{(buyLink || !data.local_example) && (
+					<div class="shop-actions">
+						{buyLink && (
+							<a class="shop-button" href={buyLink} referrerpolicy={data.local_example ? undefined : "no-referrer"}>Buy now</a>
+						)}
+						{!data.local_example && (
+							<a class:list={["shop-inquire", { "shop-button": !buyLink }]} href={inquiry}>
+								{status === "Sold out" ? "Ask about availability" : "Ask about this item"}
+							</a>
+						)}
+					</div>
+				)}
+				{Boolean(data.content?.length) && <div class="shop-description"><PortableText value={data.content ?? []} /></div>}
+				{canManage && !data.local_example && (
+					<details class="shop-readiness">
+						<summary>Buy now setup</summary>
+						{missing.length ? <ul>{missing.map(item => <li>{item}</li>)}</ul> : <p>Ready for checkout.</p>}
+						{storefrontId && <a href={`/_emdash/admin/content/${storefrontCollection}/${encodeURIComponent(storefrontId)}`}>Edit storefront</a>}
+					</details>
+				)}
+			</div>
+			{gallery.length > 0 && (
+				<ul class="shop-gallery" aria-label="More product photos">
+					{gallery.map(({ image, href, alt }) => {
+						const PhotoElement = href ? "a" : "div";
+						return (
+							<li>
+								<PhotoElement class="shop-photo" {href} data-shop-photo={href ? "" : undefined} aria-label={href ? `Enlarge photo of ${alt}` : undefined}>
+									<Image {image} {alt} width={500} sizes="(max-width: 850px) 45vw, 33vw" />
+								</PhotoElement>
+							</li>
+						);
+					})}
+				</ul>
+			)}
+		</article>
+		{photos.some(photo => photo.href) && <ShopPhotoViewer />}
+	</div>
+	<VisualPageEditLink slot="page-tools" collection={productsCollection} id={data.id} mode="admin" label="Edit product" />
+</LoveAndDevi>

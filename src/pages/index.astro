@@ -1,16 +1,22 @@
 ---
 import { getContentSeo, getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
 import Base from "../layouts/Base.astro";
+import HomeHeroRipple from "../components/HomeHeroRipple.astro";
 import PageView from "../components/PageView.astro";
+import VisualPage from "../components/VisualPage.astro";
 import { heroSeoDefaults } from "../utils/page";
+import { startInlineEditing } from "../utils/inline-editing";
 import { resolveSiteIdentity } from "../utils/site";
+import { resolveVisualPage } from "../utils/visual-page";
 
-const [{ entry: page, cacheHint }, settings] = await Promise.all([
-	getEmDashEntry("pages", "home"),
-	getSiteSettings(),
-]);
-
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const visual = await resolveVisualPage(Astro, { slug: "home" });
+const [entry, settings] = visual
+	? [null, undefined]
+	: await Promise.all([getEmDashEntry("pages", "home"), getSiteSettings()]);
+const page = entry?.entry;
+const editRedirect = page && startInlineEditing(Astro, "main");
+if (editRedirect) return editRedirect;
+if (entry && Astro.cache?.enabled) Astro.cache.set(entry.cacheHint);
 
 const { siteTitle, siteTagline } = resolveSiteIdentity(settings);
 const seo = page
@@ -24,17 +30,21 @@ const seo = page
 const seoTitle = page ? getContentSeo(page)?.title || undefined : undefined;
 ---
 
-<Base
-	title={seoTitle}
-	pageTitle={seoTitle}
-	description={seo?.description}
-	image={seo?.ogImage}
-	canonical={seo?.canonical}
-	robots={seo?.robots}
-	content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
->
-	{
-		page ? (
+{visual ? (
+	<VisualPage page={visual}>
+		<HomeHeroRipple />
+	</VisualPage>
+) : (
+	<Base
+		title={seoTitle}
+		pageTitle={seoTitle}
+		description={seo?.description}
+		image={seo?.ogImage}
+		canonical={seo?.canonical}
+		robots={seo?.robots}
+		content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+	>
+		{page ? (
 			<PageView page={page} heading={siteTitle} />
 		) : (
 			<section class="container empty-state">
@@ -42,17 +52,13 @@ const seoTitle = page ? getContentSeo(page)?.title || undefined : undefined;
 				{siteTagline && <p class="lead">{siteTagline}</p>}
 				{Astro.locals.user && (
 					<>
-						<p class="lead">
-							Create or publish a page with the slug “home” to show it here.
-						</p>
+						<p class="lead">Create or publish a page with the slug “home” to show it here.</p>
 						<div class="actions">
-							<a href="/_emdash/admin/content/pages/new" class="btn btn-lg">
-								Create page
-							</a>
+							<a href="/_emdash/admin/content/pages/new" class="btn btn-lg">Create page</a>
 						</div>
 					</>
 				)}
 			</section>
-		)
-	}
-</Base>
+		)}
+	</Base>
+)}

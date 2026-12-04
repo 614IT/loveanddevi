@@ -1,0 +1,43 @@
+---
+import { decodeSlug } from "emdash";
+import LoveAndDevi from "../../../layouts/LoveAndDevi.astro";
+import "../../../styles/shop.css";
+import { demoCheckoutPath, getShopProduct, productPath, productPrice, productPurchase } from "../../../utils/shop";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!import.meta.env.DEV || !slug) return Astro.rewrite("/404");
+
+const { entry } = await getShopProduct(slug);
+if (!entry?.data.local_example || productPurchase(entry).buyLink !== demoCheckoutPath(entry.id)) return Astro.rewrite("/404");
+const price = productPrice(entry.data);
+if (!price) return Astro.rewrite("/404");
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.cache?.set(false);
+
+const complete = Astro.url.searchParams.get("step") === "complete";
+const title = complete ? "Demo order complete" : "Demo checkout";
+---
+
+<LoveAndDevi {title} robots="noindex, nofollow">
+	<div class="shop-wrap shop-detail">
+		<a class="shop-back" href={productPath(entry.id)}>← Back to item</a>
+		<article class="shop-empty shop-checkout">
+			<h1>{title}</h1>
+			<dl class="shop-checkout-summary">
+				<dt>Item</dt><dd>{entry.data.title}</dd>
+				<dt>Quantity</dt><dd>1</dd>
+				<dt>Example shipping</dt><dd>Included</dd>
+				<dt>Demo total</dt><dd>{price}</dd>
+			</dl>
+			{complete ? (
+				<a class="shop-button" href="/shop">Return to shop</a>
+			) : (
+				<form method="get" action={demoCheckoutPath(entry.id)}>
+					<p>This sample checkout uses a simulated payment.</p>
+					<button class="shop-button" type="submit" name="step" value="complete">Place demo order</button>
+				</form>
+			)}
+		</article>
+	</div>
+</LoveAndDevi>

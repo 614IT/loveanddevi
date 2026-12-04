@@ -1,0 +1,191 @@
+---
+import { Icon } from "astro-iconset/components";
+import { getEmDashCollection, getMenuWithCacheHint } from "emdash";
+import { createPublicPageContext } from "emdash/page";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import SiteFavicon from "../components/SiteFavicon.astro";
+import { publications } from "../utils/writing";
+
+interface Props {
+	title: string;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	robots?: string | null;
+	overlayHeader?: boolean;
+	content?: { collection: string; id: string; slug: string };
+}
+
+interface LegacyLink {
+	label: string;
+	slug: string;
+	legacyPath: string;
+	children?: LegacyLink[];
+}
+
+interface NavigationItem {
+	label: string;
+	url: string;
+	target?: string;
+	children: NavigationItem[];
+}
+
+const { title, description, image, canonical, robots, overlayHeader, content } = Astro.props;
+const siteName = "Love and Devi";
+const documentTitle = title.toLowerCase().includes(siteName.toLowerCase()) ? title : `${title} - ${siteName}`;
+const originalSite = "https://loveanddevi.pages.dev";
+const legacyNavigation: LegacyLink[] = [
+	{ label: "Love", slug: "home", legacyPath: "/", children: [
+		{ label: "Positivity", slug: "positivity", legacyPath: "/positivity-1" },
+		{ label: "Earth Medicines", slug: "earth-medicines", legacyPath: "/earth-medicines-1" },
+	] },
+	{ label: "Once upon a time", slug: "once-upon-a-time", legacyPath: "/once-upon-a-time-1", children: [
+		{ label: "constructed thoughts", slug: "constructed-thoughts", legacyPath: "/constructed-thoughts-1" },
+		{ label: "Journey into Self", slug: "journey-into-self", legacyPath: "/journey-into-self" },
+	] },
+	{ label: "Retreats", slug: "retreats", legacyPath: "/retreats", children: [
+		{ label: "The Lodge", slug: "the-lodge", legacyPath: "/the-lodge" },
+		{ label: "Prices and Bookings", slug: "prices-and-bookings", legacyPath: "/prices-and-bookings" },
+		{ label: "Retreat Testimonials", slug: "retreat-testimonials", legacyPath: "/retreat-testimonials" },
+		{ label: "Past Retreats", slug: "past-retreats", legacyPath: "/past-retreats" },
+	] },
+	{ label: "Peace Love and Kambo", slug: "peace-love-and-kambo", legacyPath: "/peace-love-and-kambo", children: [
+		{ label: "Kambo Practitioners", slug: "kambo-practitioners", legacyPath: "/kambo-practitioners" },
+		{ label: "Kambo Testimonials", slug: "kambo-testimonials", legacyPath: "/kambo-testimonials" },
+	] },
+];
+
+const [menu, publishedPages] = await Promise.all([
+	getMenuWithCacheHint("love-and-devi"),
+	getEmDashCollection("emvb_pages", { status: "published", limit: 100 }),
+]);
+if (Astro.cache?.enabled) {
+	Astro.cache.set(menu.cacheHint);
+	Astro.cache.set(publishedPages.cacheHint);
+}
+
+const published = new Set(publishedPages.entries.map((entry) => entry.id));
+const homeHref = published.has("home") || content?.slug === "home" ? "/" : originalSite;
+function toNavItem(link: LegacyLink): NavigationItem {
+	const isLocal = published.has(link.slug) || content?.slug === link.slug;
+	const localPath = link.slug === "home" ? "/" : `/${link.slug}`;
+	return {
+		label: link.label,
+		url: isLocal ? localPath : new URL(link.legacyPath, originalSite).href,
+		children: link.children?.map(toNavItem) ?? [],
+	};
+}
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (url: string) => url.startsWith("/") && (url.replace(/\/$/, "") || "/") === currentPath;
+const isShopLink = (url: string) => url.replace(/\/$/, "") === "/shop";
+const navigation: NavigationItem[] = menu.data?.items ?? legacyNavigation.map(toNavItem);
+if (!menu.data && published.has("shop")) {
+	navigation.push({ label: "Shop", url: "/shop", children: [] });
+}
+const page = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType: "website",
+	title: documentTitle,
+	pageTitle: title,
+	description,
+	image,
+	canonical: canonical ?? `${Astro.url.origin}${Astro.url.pathname}`,
+	seo: { ogImage: image, robots },
+	siteName,
+	content,
+});
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{documentTitle}</title>
+		<link rel="stylesheet" href="/styles/love-and-devi.css" />
+		{Object.values(publications).map(({ feed }) => (
+			<link rel="alternate" type="application/rss+xml" title={feed.title} href={feed.path} />
+		))}
+		<EmDashHead page={page} />
+		<SiteFavicon />
+	</head>
+	<body class="love-and-devi-site">
+		<EmDashBodyStart page={page} />
+		<a class="ld-skip-link" href="#main">Skip to content</a>
+		<header class:list={["ld-header", { "ld-header--overlay": overlayHeader }]} data-site-header>
+			<a class="ld-wordmark" href={homeHref}>{siteName}</a>
+			{navigation.length > 0 && (
+				<button class="ld-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
+					<span class="ld-sr-only">Menu</span>
+					<span class="ld-menu-icon" aria-hidden="true"></span>
+				</button>
+			)}
+			<nav id="site-navigation" aria-label="Main navigation" data-open="false" hidden={navigation.length === 0}>
+				<ul class="ld-nav-list">
+					{navigation.map((item) => (
+						<li class="ld-nav-group">
+							<a
+								class="ld-nav-link"
+								href={item.url}
+								target={item.target}
+								rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+								aria-current={isCurrent(item.url) ? "page" : undefined}
+							>
+								{isShopLink(item.url) && <Icon name="ph:heart" class="ld-shop-nav-icon" size={17} aria-hidden="true" />}
+								{item.label}
+							</a>
+							{item.children.length > 0 && (
+								<ul class="ld-subnav" aria-label={item.label}>
+									{item.children.map((child) => (
+										<li>
+											<a
+												href={child.url}
+												target={child.target}
+												rel={child.target === "_blank" ? "noopener noreferrer" : undefined}
+												aria-current={isCurrent(child.url) ? "page" : undefined}
+												>
+													{isShopLink(child.url) && <Icon name="ph:heart" class="ld-shop-nav-icon" size={17} aria-hidden="true" />}
+													{child.label}
+												</a>
+										</li>
+									))}
+								</ul>
+							)}
+						</li>
+					))}
+				</ul>
+			</nav>
+		</header>
+		<main id="main" tabindex="-1"><slot /></main>
+		<footer class="ld-footer">
+			© {new Date().getFullYear()} {siteName}. All rights reserved.
+			{(published.has("contact") || content?.slug === "contact") && <> · <a href="/contact">Contact</a></>}
+		</footer>
+		<slot name="page-tools" />
+		<EmDashBodyEnd page={page} />
+	</body>
+</html>
+
+<script>
+	const header = document.querySelector("[data-site-header]");
+	if (header?.classList.contains("ld-header--overlay")) {
+		const syncScrollPosition = () => header.toggleAttribute("data-scrolled", window.scrollY > 0);
+		syncScrollPosition();
+		window.addEventListener("scroll", syncScrollPosition, { passive: true });
+	}
+
+	const toggle = header?.querySelector<HTMLButtonElement>(".ld-menu-toggle");
+	const nav = header?.querySelector<HTMLElement>("#site-navigation");
+	function setMenu(open: boolean) {
+		toggle?.setAttribute("aria-expanded", String(open));
+		nav?.setAttribute("data-open", String(open));
+	}
+	toggle?.addEventListener("click", () => setMenu(nav?.dataset.open !== "true"));
+	header?.addEventListener("keydown", (event) => {
+		if (event instanceof KeyboardEvent && event.key === "Escape" && nav?.dataset.open === "true") {
+			setMenu(false);
+			toggle?.focus();
+		}
+	});
+</script>

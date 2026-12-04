@@ -1,0 +1,154 @@
+---
+import type { getComments } from "emdash";
+import { CommentForm } from "emdash/ui/comments";
+import WritingComment from "./WritingComment.astro";
+
+interface Props {
+	collection: string;
+	contentId: string;
+	canSubmit: boolean;
+	comments: Awaited<ReturnType<typeof getComments>>["items"];
+	total: number;
+}
+
+const { collection, contentId, canSubmit, comments, total } = Astro.props;
+---
+
+<section id="comments" class="discussion" aria-labelledby="comments-heading">
+	<div class="discussion-heading">
+		<h2 id="comments-heading">{total} {total === 1 ? "comment" : "comments"}</h2>
+		{canSubmit && total > 0 && <a href="#leave-a-comment">Leave a comment</a>}
+	</div>
+	{comments.length > 0 && (
+		<ol class="comment-list">
+			{comments.map(comment => (
+				<li>
+					<WritingComment comment={comment}>
+						{canSubmit && (
+							<details class="reply">
+								<summary>Reply<span class="ld-sr-only"> to {comment.authorName}</span></summary>
+								<CommentForm {collection} {contentId} parentId={comment.id} labels={{ submit: "Post reply" }} />
+							</details>
+						)}
+					</WritingComment>
+					{comment.replies && comment.replies.length > 0 && (
+						<ol class="reply-list" aria-label={`Replies to ${comment.authorName}`}>
+							{comment.replies.map(reply => <li><WritingComment comment={reply} /></li>)}
+						</ol>
+					)}
+				</li>
+			))}
+		</ol>
+	)}
+	{canSubmit && (
+		<div id="leave-a-comment" class="comment-composer">
+			<h3>Leave a comment</h3>
+			<p>Your email address stays private.</p>
+			<CommentForm {collection} {contentId} labels={{ submit: "Post comment" }} />
+		</div>
+	)}
+</section>
+
+<style>
+	.discussion {
+		--comment-border: var(--writing-rule, #dcded8);
+		--comment-accent: var(--writing-accent, #165f48);
+		--ec-form-border: #8b9286;
+		--ec-form-submit-bg: var(--comment-accent);
+		margin-block-start: clamp(2rem, 4vw, 3.25rem);
+		padding-block-start: 1.25rem;
+		border-block-start: 1px solid var(--comment-border);
+		scroll-margin-block-start: 6.25rem;
+	}
+
+	.discussion-heading {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: .5rem 1rem;
+	}
+
+	.discussion h2,
+	.discussion h3 {
+		margin: 0;
+		font-size: 1.25rem;
+		line-height: 1.3;
+	}
+
+	.comment-list,
+	.reply-list {
+		display: grid;
+		gap: .9rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	.comment-list {
+		margin: 1rem 0 0;
+	}
+
+	.reply-list {
+		margin: 1rem 0 0;
+		padding-inline-start: clamp(.75rem, 3vw, 1.5rem);
+		border-inline-start: 2px solid var(--comment-border);
+	}
+
+	.discussion a,
+	.reply summary {
+		color: var(--comment-accent);
+		font-weight: 600;
+		text-underline-offset: .18em;
+	}
+
+	.reply summary {
+		box-sizing: border-box;
+		display: grid;
+		place-items: center;
+		inline-size: fit-content;
+		min-block-size: 44px;
+		margin: .85rem 0 0 auto;
+		padding: .35rem 1.15rem;
+		border: 1px solid var(--comment-accent);
+		border-radius: .2rem;
+		font-size: .9rem;
+		cursor: pointer;
+	}
+
+	.reply summary:hover,
+	.reply[open] summary {
+		background: var(--comment-accent);
+		color: #fff;
+	}
+
+	.reply[open] > :global(.ec-comment-form) {
+		margin-block-start: 1rem;
+		padding: clamp(.85rem, 3vw, 1.25rem);
+		background: #f3f5f1;
+		border-radius: .5rem;
+	}
+
+	.comment-composer {
+		margin-block-start: 2.4rem;
+		scroll-margin-block-start: 6.25rem;
+	}
+
+	.comment-composer p {
+		margin: .4rem 0 1rem;
+		color: #57544e;
+		font-size: .9rem;
+	}
+
+	.discussion :global(.ec-comment-form-field) {
+		min-width: 0;
+	}
+
+	.discussion :global(.ec-comment-form-submit) {
+		min-height: 44px;
+	}
+
+	.discussion :global(:focus-visible) {
+		outline: 2px solid var(--comment-accent);
+		outline-offset: 3px;
+	}
+</style>

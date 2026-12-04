@@ -1,0 +1,60 @@
+---
+import type { getComments } from "emdash";
+
+interface Props {
+	comment: Awaited<ReturnType<typeof getComments>>["items"][number];
+}
+
+const { comment } = Astro.props;
+const date = new Date(comment.createdAt);
+const dateLabel = Number.isNaN(date.getTime()) ? comment.createdAt : new Intl.DateTimeFormat("en-US", {
+	dateStyle: "long",
+	timeStyle: "medium",
+	timeZone: "UTC",
+}).format(date);
+---
+
+<article id={`comment-${comment.id}`} class="comment">
+	{/^\d+$/.test(comment.id) && <span id={comment.id} class="comment-anchor"></span>}
+	<header>
+		<strong>{comment.authorName}</strong>
+		<time datetime={comment.createdAt}>{dateLabel}</time>
+	</header>
+	<p>{comment.body}</p>
+	<slot />
+</article>
+
+<style>
+	.comment,
+	.comment-anchor {
+		scroll-margin-block-start: 6.25rem;
+	}
+
+	.comment {
+		padding: clamp(.95rem, 2.25vw, 1.25rem);
+		border: 1px solid var(--writing-rule, #dcded8);
+		border-radius: .375rem;
+	}
+
+	.comment-anchor {
+		display: block;
+	}
+
+	.comment header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: .2rem .75rem;
+	}
+
+	.comment time {
+		color: #57544e;
+		font-size: .875rem;
+	}
+
+	.comment p {
+		margin: .85rem 0 0;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+</style>

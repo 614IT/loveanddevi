@@ -1,0 +1,48 @@
+.ld-emvb-library,
+.ld-emvb-library-filters {
+	display: grid;
+	gap: 8px;
+	min-inline-size: 0;
+}
+
+.ld-emvb-library-filters > div {
+	display: grid;
+	gap: 4px;
+	min-inline-size: 0;
+}
+
+.ld-emvb-library input,
+.ld-emvb-library select,
+.ld-emvb-library-more,
+.ld-emvb-library-message button {
+	min-block-size: 30px;
+	max-inline-size: 100%;
+	border: 1px solid var(--color-kumo-hairline);
+	border-radius: 6px;
+	padding: 4px 8px;
+	background: var(--emvb-glass-strong, var(--color-kumo-canvas));
+	color: var(--text-color-kumo-default);
+	font: inherit;
+	font-size: 13px;
+}
+
+.ld-emvb-library input,
+.ld-emvb-library select {
+	inline-size: 100%;
+}
+
+.ld-emvb-library :is(input, select, button):focus-visible {
+	outline: 2px solid var(--color-kumo-focus);
+	outline-offset: 2px;
+}
+
+.ld-emvb-library-more,
+.ld-emvb-library-message button {
+	justify-self: start;
+	cursor: pointer;
+}
+
+.ld-emvb-library-more:disabled {
+	opacity: .65;
+	cursor: wait;
+}

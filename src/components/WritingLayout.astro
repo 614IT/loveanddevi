@@ -1,0 +1,66 @@
+---
+import "../styles/writing.css";
+import { publications, type WritingSeries } from "../utils/writing";
+import { writingFacets, type PublishedWriting } from "../utils/writing-queries";
+import WritingSearchForm from "./WritingSearchForm.astro";
+
+interface Props {
+	series: WritingSeries;
+	entries: PublishedWriting;
+	compact?: boolean;
+}
+
+const { series, entries, compact } = Astro.props;
+const { banner, bio, feed, indexLabel } = publications[series];
+const { months, categories } = writingFacets(entries);
+const selectedPath = Astro.url.pathname.replace(/\/$/, "");
+---
+
+<div class:list={["writing-page", { "writing-page--compact": compact }]}>
+	<header class:list={["writing-hero", `writing-hero--${series}`]}>
+		<img src={banner.file} srcset={banner.sources} sizes="100vw" width={banner.width} height={banner.height} alt="" fetchpriority="high" />
+		<div class="writing-hero-inner">
+			<p class="writing-series-title">{banner.title}</p>
+			{series === "poems" && (
+				<>
+					<p class="writing-series-description">written thoughts and emotions</p>
+					<a class="writing-series-contact" href="mailto:loveanddevi@gmail.com">loveanddevi@gmail.com</a>
+				</>
+			)}
+		</div>
+	</header>
+	<div class="writing-layout">
+		<slot />
+		<aside class="writing-sidebar" aria-label="About the author and archives">
+			<h2 class="writing-author-name">Natasha Devi</h2>
+			<p>{bio}</p>
+			{selectedPath !== feed.landingPath && <a class="writing-all" href={feed.landingPath}>{indexLabel}</a>}
+			{!compact && <WritingSearchForm />}
+			{months.length > 0 && (
+				<>
+					<h2>Archives</h2>
+					<ul>
+						{months.map(([slug, label]) => {
+							const href = `/${series}/archives/${slug}`;
+							return <li><a {href} aria-current={selectedPath === href ? "page" : undefined}>{label}</a></li>;
+						})}
+					</ul>
+				</>
+			)}
+			{categories.length > 0 && (
+				<>
+					<h2>Categories</h2>
+					<ul>
+						{categories.map(([slug, label]) => {
+							const href = `/${series}/category/${encodeURIComponent(slug)}`;
+							return <li><a {href} aria-current={selectedPath === href ? "page" : undefined}>{label}</a></li>;
+						})}
+					</ul>
+				</>
+			)}
+			<a class="writing-feed" href={feed.path}>
+				<img src="/images/old/bg_feed.gif" alt="" width="16" height="16" loading="lazy" /> RSS Feed
+			</a>
+		</aside>
+	</div>
+</div>

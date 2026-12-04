@@ -1,0 +1,36 @@
+{
+  "slug": "example-woven-pouch",
+  "data": {
+    "title": "Woven Pouch",
+    "content": [
+      {
+        "_type": "block",
+        "_key": "checkout-example-description",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "checkout-example-copy",
+            "marks": [],
+            "text": "Try Buy now to walk through a sample order with a simulated payment."
+          }
+        ]
+      }
+    ],
+    "price": "24.00",
+    "currency": "USD",
+    "stock": 1,
+    "dimensions": "12 × 18 cm",
+    "materials": "Woven cotton",
+    "local_example": true,
+    "checkout_url": "/shop/example-woven-pouch/checkout-demo"
+  },
+  "shipping": {
+    "shipping_origin": "Iquitos, Peru",
+    "shipping_destinations": "Peru and the United States",
+    "dispatch_time": "Within 3–5 business days",
+    "shipping_cost": "Included in the demo total",
+    "returns_policy": "Include your order number when asking about a return or reporting a damaged parcel."
+  }
+}

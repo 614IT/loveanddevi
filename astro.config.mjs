@@ -6,15 +6,40 @@ import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
 import { emvb } from "@perkyzz/emvb";
 import { Features } from "lightningcss";
+import emvbMediaLibrary from "./src/plugins/emvb-media-library.mjs";
 
 export default defineConfig({
 	output: "server",
 	adapter: cloudflare(),
+	redirects: {
+		"/5/feed": { destination: "/poems/rss.xml", status: 301 },
+		"/8/feed": { destination: "/blog-entries/rss.xml", status: 301 },
+		"/poems.html": { destination: "/poems", status: 301 },
+		"/blog-entries.html": { destination: "/blog-entries", status: 301 },
+		"/blog-entries/category/all/2": { destination: "/blog-entries", status: 301 },
+		"/blog-entries/category/all/2.html": { destination: "/blog-entries", status: 301 },
+		"/pricing": { destination: "/prices-and-bookings", status: 301 },
+	},
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
 	},
 	vite: {
+		plugins: [emvbMediaLibrary()],
+		resolve: {
+			// The admin, visual builder and Astro renderer share one React instance.
+			dedupe: ["react", "react-dom"],
+		},
+		optimizeDeps: {
+			exclude: ["@perkyzz/emvb/admin"],
+			// Bundle the icon entry points and the stores used during admin startup.
+			include: [
+				"@phosphor-icons/react",
+				"@phosphor-icons/react/ssr",
+				"use-sync-external-store/shim",
+				"use-sync-external-store/shim/with-selector",
+			],
+		},
 		css: {
 			// Keep light-dark() native so the footer theme switcher works in
 			// production. For older browsers, Lightning CSS otherwise rewrites
@@ -26,14 +51,31 @@ export default defineConfig({
 		},
 		ssr: {
 			optimizeDeps: {
-				// Pre-bundle so it isn't discovered mid-render, which would trigger
-				// a Vite dep re-optimization and break in-flight worker imports
-				// under the Cloudflare dev runner (workerd).
-				include: ["astro-iconset/components"],
+				// Keep Vite from rebuilding the worker's dependencies during the first page render.
+				include: [
+					"astro-iconset/components",
+					"@perkyzz/emvb",
+					"@perkyzz/emvb/astro",
+					"@perkyzz/emvb/astro/forms",
+					"@perkyzz/emvb/astro/menu",
+					"@perkyzz/emvb/astro/tabs",
+				],
 			},
 		},
 	},
 	integrations: [
+		{
+			name: "loveanddevi:vite-cache",
+			hooks: {
+				"astro:config:setup": ({ command, updateConfig }) => {
+					if (command !== "dev") {
+						// Astro check starts its own Vite server. Keep its dependency
+						// bundles and build bundles away from the running editor.
+						updateConfig({ vite: { cacheDir: "node_modules/.cache/loveanddevi-vite-validation" } });
+					}
+				},
+			},
+		},
 		react(),
 		icon({
 			// Only ship the Phosphor icons actually referenced in templates,
@@ -82,7 +124,15 @@ export default defineConfig({
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
-			plugins: [emvb()],
+			plugins: [
+				emvb({ canvasStyles: ["/styles/love-and-devi.css"] }),
+				{
+					id: "site-status",
+					version: "1.0.0",
+					entrypoint: new URL("./src/plugins/site-status.ts", import.meta.url).pathname,
+					adminEntry: new URL("./src/plugins/site-status-admin.ts", import.meta.url).pathname,
+				},
+			],
 		}),
 	],
 	fonts: [

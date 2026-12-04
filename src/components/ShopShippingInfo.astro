@@ -1,0 +1,29 @@
+---
+import { shopShippingDetails, type ShopShippingData } from "../utils/shop";
+
+interface Props {
+	shipping?: ShopShippingData;
+	example?: boolean;
+}
+
+const { shipping, example } = Astro.props;
+const details = shopShippingDetails(shipping);
+const rows = details.rows.filter(row => row.value);
+---
+
+{(rows.length > 0 || details.returns) && (
+	<section class="shop-shipping" aria-labelledby="shop-shipping-title">
+		<h2 id="shop-shipping-title">{example ? "Example shipping and returns" : "Shipping and returns"}</h2>
+		{rows.length > 0 && (
+			<dl class="shop-facts">
+				{rows.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+			</dl>
+		)}
+		{details.returns && (
+			<details class="shop-returns">
+				<summary>Returns and damaged parcels</summary>
+				<p>{details.returns}</p>
+			</details>
+		)}
+	</section>
+)}

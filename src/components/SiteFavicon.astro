@@ -1,0 +1,81 @@
+<link rel="icon" type="image/png" href="/images/kali-krim.png" media="(prefers-reduced-motion: reduce)" data-still-favicon />
+<link rel="icon" type="image/png" href="/images/love-heart.png" media="(prefers-reduced-motion: no-preference)" data-site-favicon />
+
+<script>
+	type FaviconFrame = { href: string; duration: number };
+
+	async function loadFaviconCycle(opening: string): Promise<FaviconFrame[]> {
+		// Each row starts with a held pose. Its remaining cells unfold into the next row.
+		const artwork = new Image();
+		artwork.fetchPriority = "low";
+		// The 16px strip has optically sized artwork for the textile and the hummingbird.
+		artwork.src = window.devicePixelRatio < 1.5
+			? "/images/favicon-cycle-16.png?v=fc0dcf6993"
+			: "/images/favicon-cycle.png?v=b5da5f455a";
+		await artwork.decode();
+		// Heart, Krīṃ, Kambô, kené-inspired textile, hummingbird.
+		const holds = [3000, 3000, 3000, 4500, 3000];
+		const rows = holds.length;
+		const tile = artwork.naturalHeight / rows;
+		const columns = artwork.naturalWidth / tile;
+		if (!tile || !Number.isInteger(tile) || !Number.isInteger(columns) || columns < 2) return [];
+
+		const canvas = document.createElement("canvas");
+		canvas.width = canvas.height = tile;
+		const context = canvas.getContext("2d");
+		if (!context) return [];
+
+		const frames: FaviconFrame[] = [];
+		for (let row = 0; row < rows; row++) {
+			for (let column = 0; column < columns; column++) {
+				let href = opening;
+				if (row || column) {
+					context.clearRect(0, 0, tile, tile);
+					context.drawImage(artwork, column * tile, row * tile, tile, tile, 0, 0, tile, tile);
+					href = canvas.toDataURL("image/png");
+				}
+				frames.push({ href, duration: column === 0 ? holds[row] : 90 });
+			}
+		}
+		return frames;
+	}
+
+	const icon = document.querySelector<HTMLLinkElement>("[data-site-favicon]");
+	const still = document.querySelector<HTMLLinkElement>("[data-still-favicon]")?.href;
+	if (icon && still) {
+		const opening = icon.href;
+		const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+		const shouldPlay = () => !document.hidden && !reducedMotion.matches;
+		let cycle: Promise<FaviconFrame[]> | undefined;
+		let timer: number | undefined;
+		let index = 0;
+
+		const showFrame = (frames: FaviconFrame[]) => {
+			const frame = frames[index];
+			if (icon.href !== frame.href) icon.href = frame.href;
+			index = (index + 1) % frames.length;
+			timer = window.setTimeout(() => showFrame(frames), frame.duration);
+		};
+
+		const syncMotion = async () => {
+			if (!shouldPlay()) {
+				window.clearTimeout(timer);
+				timer = undefined;
+				index = 0;
+				if (icon.href !== still) icon.href = still;
+				return;
+			}
+			if (timer !== undefined) return;
+			if (icon.href !== opening) icon.href = opening;
+			cycle ??= loadFaviconCycle(opening).catch(() => []);
+			const frames = await cycle;
+			if (timer !== undefined || !shouldPlay()) return;
+			if (frames.length) showFrame(frames);
+			else icon.href = still;
+		};
+
+		reducedMotion.addEventListener("change", syncMotion);
+		document.addEventListener("visibilitychange", syncMotion);
+		void syncMotion();
+	}
+</script>
