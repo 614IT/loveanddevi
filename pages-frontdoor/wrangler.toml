@@ -1,0 +1,20 @@
+# Love and Devi — Pages front door (project "loveanddevi", served at loveanddevi.pages.dev).
+# Deploy: npx wrangler pages deploy --branch main   (from this directory)
+# This file is the source of truth for the Pages project settings.
+name = "loveanddevi"
+pages_build_output_dir = "public"
+compatibility_date = "2026-02-24"
+
+[[env.production.services]]
+binding = "APP"
+service = "loveanddevi"
+
+[env.production.vars]
+MAINTENANCE = "on"
+
+[[env.preview.services]]
+binding = "APP"
+service = "loveanddevi-staging"
+
+[env.preview.vars]
+MAINTENANCE = "off"

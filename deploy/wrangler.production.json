@@ -1,0 +1,126 @@
+{
+  "configPath": "/home/sysop/projects/loveanddevi/wrangler.jsonc",
+  "userConfigPath": "/home/sysop/projects/loveanddevi/wrangler.jsonc",
+  "topLevelName": "loveanddevi",
+  "definedEnvironments": [],
+  "compatibility_date": "2026-02-24",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "jsx_factory": "React.createElement",
+  "jsx_fragment": "React.Fragment",
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": [
+        "**/*.js",
+        "**/*.mjs"
+      ]
+    }
+  ],
+  "name": "loveanddevi",
+  "main": "entry.mjs",
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "../client"
+  },
+  "vars": {},
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "EMDASH_ROOMS",
+        "class_name": "EmDashRoom"
+      }
+    ]
+  },
+  "workflows": [],
+  "migrations": [],
+  "exports": {
+    "EmDashRoom": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+      "id": "993f5be547b744389f5351071f4a9dfb"
+    }
+  ],
+  "cloudchamber": {},
+  "send_email": [],
+  "queues": {
+    "producers": [],
+    "consumers": []
+  },
+  "connect": [],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "loveanddevi-media"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "loveanddevi",
+      "database_id": "950f028a-2331-4194-93c2-a37d0d4c5118",
+      "migrations_dir": "../../migrations"
+    }
+  ],
+  "vectorize": [],
+  "ai_search_namespaces": [],
+  "ai_search": [],
+  "agent_memory": [],
+  "hyperdrive": [],
+  "services": [],
+  "analytics_engine_datasets": [],
+  "dispatch_namespaces": [],
+  "mtls_certificates": [],
+  "images": {
+    "binding": "IMAGES"
+  },
+  "pipelines": [],
+  "k2": [],
+  "secrets_store_secrets": [],
+  "artifacts": [],
+  "unsafe_hello_world": [],
+  "flagship": [],
+  "worker_loaders": [],
+  "ratelimits": [],
+  "vpc_services": [],
+  "vpc_networks": [],
+  "logfwdr": {
+    "bindings": []
+  },
+  "upload_source_maps": true,
+  "python_modules": {
+    "exclude": [
+      "**/*.pyc"
+    ]
+  },
+  "previews": {
+    "kv_namespaces": [
+      {
+        "binding": "SESSION"
+      }
+    ],
+    "images": {
+      "binding": "IMAGES"
+    }
+  },
+  "dev": {
+    "ip": "localhost",
+    "local_protocol": "http",
+    "upstream_protocol": "http",
+    "enable_containers": true,
+    "generate_types": false
+  },
+  "no_bundle": true,
+  "workers_dev": false
+}
