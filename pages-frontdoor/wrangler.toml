@@ -10,7 +10,7 @@ binding = "APP"
 service = "loveanddevi"
 
 [env.production.vars]
-MAINTENANCE = "on"
+MAINTENANCE = "off"
 
 [[env.preview.services]]
 binding = "APP"
