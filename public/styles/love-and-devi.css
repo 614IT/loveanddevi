@@ -215,22 +215,12 @@
 
 .emvb-root [data-ld-element="home-message"] {
 	position: relative;
-	isolation: isolate;
 	margin: 0;
 	color: #fff2d2;
 	font: 700 clamp(1.5rem, 2.15vw, 2.28rem)/1.28 "Josefin Slab", Georgia, serif;
 	text-align: end;
 	text-wrap: balance;
 	text-shadow: 0 1px 3px #0e1c12, 0 2px 9px #0e1c12b3;
-}
-
-.emvb-root [data-ld-element="home-message"]::before {
-	content: "";
-	position: absolute;
-	z-index: -1;
-	inset: -2.4rem -22px -2.4rem -3.25rem;
-	background: radial-gradient(ellipse closest-side, #0e1c1200 30%, #0e1c12a9 65%, #0e1c125c 84%, #0e1c121a 95%, transparent);
-	pointer-events: none;
 }
 
 .emvb-root [data-ld-element="home-social"] {
@@ -593,10 +583,6 @@
 	.emvb-root [data-ld-element="home-message"] {
 		font-size: clamp(1.5rem, 5.8vw, 1.9rem);
 		text-align: center;
-	}
-
-	.emvb-root [data-ld-element="home-message"]::before {
-		inset-inline: -20px;
 	}
 
 	.emvb-root [data-ld-element="home-social"] {
