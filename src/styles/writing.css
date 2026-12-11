@@ -1,3 +1,8 @@
+/* main grows to keep the footer at the bottom; match it on short writing pages. */
+main:has(> .writing-page) {
+	background: #fff;
+}
+
 .writing-page {
 	--writing-width: 63.125rem;
 	--writing-gutter: 1.5625rem;

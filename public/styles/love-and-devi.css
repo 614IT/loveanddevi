@@ -1,6 +1,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Dosis:wght@700&family=Josefin+Slab:wght@700&display=swap");
 
 .love-and-devi-site {
+	/* Keep the footer at the bottom on short pages (Shop, writing, search, 404)
+	   the same way the EmVB pages lay it out: header, growing main, footer. */
+	display: flex;
+	flex-direction: column;
+	min-block-size: 100vh;
+	min-block-size: 100svh;
 	margin: 0;
 	background: #232323;
 	color: #fff;
@@ -8,6 +14,7 @@
 }
 
 .love-and-devi-site main {
+	flex: 1 0 auto;
 	background: #f9f6ef;
 	color: #272027;
 }
